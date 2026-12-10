@@ -334,6 +334,12 @@ class ImageTests(TestCase):
         ok = Panorama(title="Панорама", image=SimpleUploadedFile("y.jpg", image_bytes((4000, 2000))))
         ok.full_clean()
 
+    def test_panorama_gets_small_thumbnail(self):
+        p = Panorama.objects.create(title="Зал", image=SimpleUploadedFile("z.jpg", image_bytes((4000, 2000))))
+        self.assertTrue(p.thumbnail)
+        self.assertEqual(Image.open(p.thumbnail.path).size, (1024, 512))
+        self.assertEqual(p.thumb_url, p.thumbnail.url)
+
 
 class NotifyTests(TestCase):
     @override_settings(MAX_BOT_TOKEN="", MUSEUM_NOTIFY_EMAILS=[])

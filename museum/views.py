@@ -100,7 +100,7 @@ def tour(request):
                 continue
             spots.append(spot)
         scenes[p.slug] = {
-            "title": p.title, "panorama": p.image.url, "yaw": p.initial_yaw, "pitch": p.initial_pitch,
+            "title": p.title, "panorama": p.image.url, "preview": p.thumb_url, "yaw": p.initial_yaw, "pitch": p.initial_pitch,
             "hotSpots": spots,
         }
     first = request.GET.get("scene")

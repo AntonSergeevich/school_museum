@@ -89,7 +89,7 @@ class PanoramaAdmin(admin.ModelAdmin):
 
     @admin.display(description="Панорама")
     def preview(self, obj):
-        return thumb(obj.image, 48)
+        return thumb(obj.thumbnail or obj.image, 48)
 
     @admin.display(description="Разметка")
     def markup_link(self, obj):

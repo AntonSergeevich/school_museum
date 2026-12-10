@@ -10,7 +10,7 @@
     <div class="tour__title"><p class="eyebrow">Виртуальный тур</p><h1 data-scene-title>{{ panoramas.0.title }}</h1></div>
     {% if panoramas|length > 1 %}
     <nav class="tour__scenes" aria-label="Точки обзора">
-      {% for p in panoramas %}<button type="button" data-scene="{{ p.slug }}"><img src="{{ p.image.url }}" alt="" loading="lazy"><span>{{ p.title }}</span></button>{% endfor %}
+      {% for p in panoramas %}<button type="button" data-scene="{{ p.slug }}"><img src="{{ p.thumb_url }}" alt="" loading="lazy"><span>{{ p.title }}</span></button>{% endfor %}
     </nav>
     {% endif %}
     {% if markup %}<div class="markup" role="status">Режим разметки: кликните по панораме — координаты появятся здесь. <b data-markup-out>—</b></div>{% endif %}

@@ -4,7 +4,7 @@ from django.db import models
 from django.urls import reverse
 from django.utils.text import slugify
 
-from .images import NormalizedImagesMixin
+from .images import NormalizedImagesMixin, make_thumbnail
 
 TRANSLIT = str.maketrans({
     "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "e", "ж": "zh",
@@ -162,6 +162,8 @@ class Panorama(NormalizedImagesMixin, SluggedModel):
                                       validators=[MinValueValidator(-90), MaxValueValidator(90)])
     order = models.PositiveIntegerField("Порядок", default=0)
     is_published = models.BooleanField("Опубликована", default=True)
+    # Маленькая копия 1024×512: кнопки залов и размытая заставка, пока грузится полная панорама.
+    thumbnail = models.ImageField("Уменьшенная копия", upload_to="panoramas/thumbs/", blank=True, editable=False)
 
     class Meta:
         verbose_name = "панорама 360°"
@@ -181,8 +183,16 @@ class Panorama(NormalizedImagesMixin, SluggedModel):
                 raise ValidationError({"image": f"Нужна сферическая панорама 2:1, а у файла {w}×{h}. "
                                                 "Обычное или широкоугольное фото в тур не подходит."})
 
+    @property
+    def thumb_url(self):
+        return self.thumbnail.url if self.thumbnail else (self.image.url if self.image else "")
+
     def save(self, *args, **kwargs):
+        new_image = bool(self.image) and not getattr(self.image, "_committed", True)
         super().save(*args, **kwargs)
+        if self.image and (new_image or not self.thumbnail):
+            make_thumbnail(self.image, self.thumbnail, 1024)
+            Panorama.objects.filter(pk=self.pk).update(thumbnail=self.thumbnail.name)
         if self.is_start:
             Panorama.objects.exclude(pk=self.pk).update(is_start=False)
 
