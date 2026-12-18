@@ -1,6 +1,6 @@
 # Установка на Beget VPS и автодеплой
 
-Сервер: **141.133.192.56** (Beget VPS, Ubuntu 26.04, nginx 1.28, PostgreSQL 18, Python 3.14). Домен: **alsib-krsk.ru**.
+Сервер: **93.189.230.206** (Beget VPS, Ubuntu 26.04, nginx 1.28, PostgreSQL 18, Python 3.14). Домен: **alsib-krsk.ru**.
 
 После установки всё обновляется само: `git push` в ветку `main` → GitHub стучится на сервер →
 сервер забирает код, делает копию базы, применяет миграции, перезапускается и проверяет, что сайт
@@ -17,31 +17,31 @@
 
 ```bash
 ssh-keygen -t ed25519 -C "museum149"          # Enter на все вопросы
-type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh root@141.133.192.56 "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
-ssh root@141.133.192.56                       # теперь без пароля
+type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh root@93.189.230.206 "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
+ssh root@93.189.230.206                       # теперь без пароля
 ```
 
-На macOS/Linux вместо второй строки: `ssh-copy-id root@141.133.192.56`.
+На macOS/Linux вместо второй строки: `ssh-copy-id root@93.189.230.206`.
 
 **Тариф.** Нужно от 2 ГБ памяти и **от 30 ГБ диска**: одни материалы музея занимают больше 2 ГБ,
 а ещё нужно место под панорамы и под резервные копии. Если диск меньше, увеличьте его в панели Beget до установки.
 
 ## 1. Установка — одна команда
 
-Все команды из этой инструкции выполняются **на сервере** (после `ssh root@141.133.192.56`),
+Все команды из этой инструкции выполняются **на сервере** (после `ssh root@93.189.230.206`),
 а не в PowerShell на своём компьютере. На сервере вы уже root, `sudo` не обязателен.
 
 Долгие команды запускайте внутри `tmux`: если SSH оборвётся, работа продолжится,
 а `tmux attach` вернёт вас туда же.
 
 ```bash
-ssh root@141.133.192.56
+ssh root@93.189.230.206
 apt install -y tmux && tmux new -s museum
 git clone -b main https://github.com/AntonSergeevich/school_museum.git /tmp/museum   # если ещё не склонирован
 DOMAIN=alsib-krsk.ru ADMIN_EMAIL=glukhovas@yandex.ru bash /tmp/museum/deploy/install.sh
 ```
 
-Связь оборвалась? `ssh root@141.133.192.56`, затем `tmux attach -t museum`.
+Связь оборвалась? `ssh root@93.189.230.206`, затем `tmux attach -t museum`.
 Даже без tmux установка дорабатывает до конца, а весь вывод остаётся в `/var/log/museum-install.log`.
 
 Скрипт ставит пакеты, заводит пользователя `museum`, базу PostgreSQL (с правами на схему — без них
@@ -50,7 +50,7 @@ DOMAIN=alsib-krsk.ru ADMIN_EMAIL=glukhovas@yandex.ru bash /tmp/museum/deploy/ins
 
 В конце он печатает **секрет вебхука** — он понадобится в шаге 3.
 
-Проверка: откройте http://141.133.192.56 — должна открыться главная.
+Проверка: откройте http://93.189.230.206 — должна открыться главная.
 
 ## 2. Администратор сайта
 
@@ -58,7 +58,7 @@ DOMAIN=alsib-krsk.ru ADMIN_EMAIL=glukhovas@yandex.ru bash /tmp/museum/deploy/ins
 cd /srv/museum && sudo -u museum .venv/bin/python manage.py createsuperuser
 ```
 
-Кабинет: http://141.133.192.56/cabinet/
+Кабинет: http://93.189.230.206/cabinet/
 
 ## 3. Автодеплой: вебхук в GitHub
 
@@ -66,7 +66,7 @@ GitHub → репозиторий → **Settings → Webhooks → Add webhook**:
 
 | Поле | Значение |
 |---|---|
-| Payload URL | `http://141.133.192.56/internal/deploy-webhook`, после подключения домена — `https://alsib-krsk.ru/internal/deploy-webhook` |
+| Payload URL | `http://93.189.230.206/internal/deploy-webhook`, после подключения домена — `https://alsib-krsk.ru/internal/deploy-webhook` |
 | Content type | `application/json` |
 | Secret | секрет из вывода install.sh — **одним значением**, без `DEPLOY_WEBHOOK_SECRET=` |
 | Events | Just the push event |
@@ -75,7 +75,7 @@ GitHub → репозиторий → **Settings → Webhooks → Add webhook**:
 Красная с 401 — секрет вставлен не тот (смотреть: `journalctl -u museum-deploy-webhook -n 20`).
 
 Чтобы GitHub Actions после каждого пуша проверял, что новая версия дошла до сервера:
-**Settings → Secrets and variables → Actions → Variables → New variable**: `SITE_URL` = `http://141.133.192.56`, после домена — `https://alsib-krsk.ru`.
+**Settings → Secrets and variables → Actions → Variables → New variable**: `SITE_URL` = `http://93.189.230.206`, после домена — `https://alsib-krsk.ru`.
 
 ## 4. Уведомления в MAX
 
@@ -119,8 +119,8 @@ Google сам упакует её в zip. Если материалов боль
 **Шаг 2. Загрузить архивы на сервер.** В PowerShell на своём компьютере (не на сервере):
 
 ```powershell
-ssh root@141.133.192.56 "mkdir -p /srv/import"
-scp "$env:USERPROFILE\Downloads\Музей-*.zip" root@141.133.192.56:/srv/import/
+ssh root@93.189.230.206 "mkdir -p /srv/import"
+scp "$env:USERPROFILE\Downloads\Музей-*.zip" root@93.189.230.206:/srv/import/
 ```
 
 **Шаг 3. Распаковать и импортировать.** На сервере, внутри `tmux` (импорт сотни карточек занимает несколько минут):
@@ -151,17 +151,39 @@ sudo -u museum -g www-data .venv/bin/python manage.py import_drive /srv/import/�
 Альтернатива скачиванию — rclone прямо с Диска на сервер: `rclone config` (тип `drive`, авторизация
 через браузер на своём компьютере), затем `rclone copy "gdrive:Музей" /srv/import/Музей --progress`.
 
+## 6а. Тур 360° и тексты музея
+
+Архив `museum-content.zip` содержит папку `tour` (13 панорам, `panoramas.json` со стрелками переходов)
+и папку `exhibits` (фото экспонатов). На своём компьютере, в папке с архивом:
+
+```bash
+ssh root@93.189.230.206 "mkdir -p /srv/import"
+scp museum-content.zip root@93.189.230.206:/srv/import/
+```
+
+На сервере:
+
+```bash
+cd /srv/import && apt install -y unzip && unzip -o museum-content.zip && chown -R museum: /srv/import
+cd /srv/museum
+sudo -u museum .venv/bin/python manage.py import_panoramas /srv/import/tour --hide-demo
+sudo -u museum .venv/bin/python manage.py seed_content --photos /srv/import/exhibits
+```
+
+`seed_content` заполняет разделы, экспонаты, летопись и точки экспонатов в туре по ответам музея.
+Запускайте его один раз: повторный запуск вернёт тексты к исходным и затрёт правки из кабинета.
+
 ## 7. Домен alsib-krsk.ru
 
 1. **DNS.** Панель Beget → **DNS** → домен `alsib-krsk.ru`. Если домен зарегистрирован у другого регистратора, то же самое делается в его панели. Записи:
 
    | Имя | Тип | Значение |
    |---|---|---|
-   | `@` (alsib-krsk.ru) | A | `141.133.192.56` |
-   | `www` | A | `141.133.192.56` |
+   | `@` (alsib-krsk.ru) | A | `93.189.230.206` |
+   | `www` | A | `93.189.230.206` |
 
    Остальные A-записи для `@` и `www` (например, на «заглушку» регистратора) удалить. Иначе часть посетителей и проверка Let's Encrypt уйдут на чужой адрес.
-2. Подождать DNS: от 15 минут до суток. Проверка с сервера: `getent ahostsv4 alsib-krsk.ru` должна показать `141.133.192.56`.
+2. Подождать DNS: от 15 минут до суток. Проверка с сервера: `getent ahostsv4 alsib-krsk.ru` должна показать `93.189.230.206`.
 3. На сервере:
 
    ```bash
@@ -195,7 +217,7 @@ sudo -u museum -g www-data .venv/bin/python manage.py import_drive /srv/import/�
 Копия на том же сервере не спасёт, если пропадёт сам сервер. Раз в месяц забирайте копию к себе:
 
 ```bash
-scp -r root@141.133.192.56:/srv/backups/museum/db ./museum-backup-db
+scp -r root@93.189.230.206:/srv/backups/museum/db ./museum-backup-db
 ```
 
 Восстановление базы: `gunzip -c /srv/backups/museum/db/db_ДАТА.sql.gz | sudo -u museum psql museum`.

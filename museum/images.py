@@ -46,3 +46,17 @@ class NormalizedImagesMixin:
         for field, limit in self.IMAGE_LIMITS.items():
             normalize(getattr(self, field), limit)
         super().save(*args, **kwargs)
+
+
+def make_thumbnail(source, target, max_side, quality=75):
+    """Сохранить в поле target уменьшенную копию изображения из поля source."""
+    with source.open("rb") as f:
+        img = Image.open(f)
+        img.draft("RGB", (max_side, max_side))  # JPEG декодируется сразу уменьшенным: быстро и без лишней памяти
+        img = img.convert("RGB")
+        img.thumbnail((max_side, max_side), Image.LANCZOS)
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", quality=quality, optimize=True, progressive=True)
+    if target:
+        target.delete(save=False)
+    target.save(Path(source.name).stem + "-thumb.jpg", ContentFile(buf.getvalue()), save=False)

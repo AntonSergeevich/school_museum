@@ -119,7 +119,7 @@ from PIL import Image
 
 from config.envfile import parse_env_file
 from museum.management.commands.import_drive import clean_title, parse_biography
-from museum.models import Document, Panorama, Person
+from museum.models import Document, Panorama, Person, TimelineEvent
 from museum import notify
 
 TMP_MEDIA = tempfile.mkdtemp(prefix="museum-media-")
@@ -333,6 +333,45 @@ class ImageTests(TestCase):
             p.full_clean()
         ok = Panorama(title="Панорама", image=SimpleUploadedFile("y.jpg", image_bytes((4000, 2000))))
         ok.full_clean()
+
+    def test_panorama_gets_small_thumbnail(self):
+        p = Panorama.objects.create(title="Зал", image=SimpleUploadedFile("z.jpg", image_bytes((4000, 2000))))
+        self.assertTrue(p.thumbnail)
+        self.assertEqual(Image.open(p.thumbnail.path).size, (1024, 512))
+        self.assertEqual(p.thumb_url, p.thumbnail.url)
+
+    def test_import_panoramas_from_folder_with_manifest(self):
+        folder = Path(tempfile.mkdtemp(prefix="tour-"))
+        self.addCleanup(shutil.rmtree, folder)
+        for name in ("a.jpg", "b.jpg"):
+            (folder / name).write_bytes(image_bytes((4000, 2000)))
+        (folder / "panoramas.json").write_text(
+            '[{"file": "a.jpg", "title": "Вход", "yaw": 140, "north": -102, "links": [{"file": "b.jpg", "yaw": 10, "label": "В зал"}]},'
+            ' {"file": "b.jpg", "title": "Зал", "start": true}]',
+            encoding="utf-8")
+        call_command("import_panoramas", str(folder), stdout=io.StringIO())
+        call_command("import_panoramas", str(folder), stdout=io.StringIO())  # повтор не плодит дубликаты
+        self.assertEqual(Panorama.objects.count(), 2)
+        self.assertEqual(Panorama.objects.get(is_start=True).title, "Зал")
+        self.assertEqual(Panorama.objects.get(title="Вход").initial_yaw, 140)
+        arrow = Panorama.objects.get(title="Вход").hotspots.get()  # повтор заменил стрелку, а не добавил
+        self.assertEqual((arrow.target_panorama.title, arrow.yaw, arrow.label), ("Зал", 10, "В зал"))
+        self.assertEqual(Panorama.objects.get(title="Вход").north_offset, -102)
+        self.assertIsNone(Panorama.objects.get(title="Зал").north_offset)
+
+
+class SeedContentTests(TestCase):
+    def test_real_content_replaces_demo_and_is_idempotent(self):
+        call_command("seed_demo", stdout=io.StringIO())
+        call_command("seed_content", stdout=io.StringIO())
+        call_command("seed_content", stdout=io.StringIO())
+        self.assertFalse(Exhibit.published.filter(title="Бортовой самописец Ту-154").exists())  # демо скрыто
+        self.assertEqual(Exhibit.published.filter(title="Пилотская кабина Ил-62").count(), 1)
+        self.assertFalse(TimelineEvent.objects.filter(title="Основан школьный музей").exists())
+        self.assertTrue(TimelineEvent.objects.filter(year="1998").exists())
+        page = self.client.get(reverse("museum:about")).content.decode()
+        self.assertIn("Шумаева", page)
+        self.assertIn("1998", page)
 
 
 class NotifyTests(TestCase):

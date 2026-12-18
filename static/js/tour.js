@@ -22,10 +22,10 @@
     scenes: {} };
   Object.keys(scenes).forEach(function (id) {
     var s = scenes[id];
-    cfg.scenes[id] = { title: s.title, type: "equirectangular", panorama: s.panorama, yaw: s.yaw, pitch: s.pitch,
+    cfg.scenes[id] = { title: s.title, type: "equirectangular", panorama: s.panorama, preview: s.preview, yaw: s.yaw, pitch: s.pitch, northOffset: s.north || 0,
       hotSpots: s.hotSpots.map(function (h) {
         var o = { pitch: h.pitch, yaw: h.yaw, type: h.type, text: h.text };
-        if (h.sceneId) o.sceneId = h.sceneId;
+        if (h.sceneId) { o.sceneId = h.sceneId; if (h.keepAzimuth) o.targetYaw = "sameAzimuth"; }
         if (h.exhibit) {
           o.cssClass = "hs-exhibit";
           o.clickHandlerFunc = function () { showCard(h.exhibit); };

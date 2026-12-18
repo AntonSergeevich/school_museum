@@ -87,6 +87,7 @@ def tour(request):
             spot = {"pitch": h.pitch, "yaw": h.yaw, "text": h.label}
             if h.kind == h.KIND_SCENE and h.target_panorama and h.target_panorama.is_published:
                 spot.update(type="scene", sceneId=h.target_panorama.slug,
+                            keepAzimuth=p.north_offset is not None and h.target_panorama.north_offset is not None,
                             text=h.label or f"Перейти: {h.target_panorama.title}")
             elif h.kind == h.KIND_EXHIBIT and h.exhibit and h.exhibit.is_published:
                 spot.update(type="info", text=h.label or h.exhibit.title, URL=h.exhibit.get_absolute_url(),
@@ -100,7 +101,8 @@ def tour(request):
                 continue
             spots.append(spot)
         scenes[p.slug] = {
-            "title": p.title, "panorama": p.image.url, "yaw": p.initial_yaw, "pitch": p.initial_pitch,
+            "title": p.title, "panorama": p.image.url, "preview": p.thumb_url, "yaw": p.initial_yaw, "pitch": p.initial_pitch,
+            "north": p.north_offset or 0,
             "hotSpots": spots,
         }
     first = request.GET.get("scene")
