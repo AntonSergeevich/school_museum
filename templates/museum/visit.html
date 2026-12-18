@@ -8,6 +8,13 @@
       <h1>Запись на экскурсию</h1>
       <p class="lead">Оставьте заявку, и мы свяжемся с вами, чтобы согласовать дату и время. Экскурсии бесплатные.</p>
       <ul class="plain contact-list">
+        <li>🕘 {{ MUSEUM.hours|capfirst }}</li>
+        <li>👥 Группа {{ MUSEUM.group }}</li>
+        <li>🎓 Экскурсии для классов, родителей, других школ и гостей. В Дни открытых дверей музей открыт для всех,
+          кто зарегистрировался заранее.</li>
+        <li>🧭 Экскурсии проводит руководитель музея {{ MUSEUM.head }}</li>
+      </ul>
+      <ul class="plain contact-list">
         <li>📍 {{ MUSEUM.address }}</li>
         <li>☎ <a href="tel:{{ MUSEUM.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ MUSEUM.phone }}</a></li>
         <li>✉ <a href="mailto:{{ MUSEUM.email }}">{{ MUSEUM.email }}</a></li>

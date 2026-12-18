@@ -119,7 +119,7 @@ from PIL import Image
 
 from config.envfile import parse_env_file
 from museum.management.commands.import_drive import clean_title, parse_biography
-from museum.models import Document, Panorama, Person
+from museum.models import Document, Panorama, Person, TimelineEvent
 from museum import notify
 
 TMP_MEDIA = tempfile.mkdtemp(prefix="museum-media-")
@@ -358,6 +358,20 @@ class ImageTests(TestCase):
         self.assertEqual((arrow.target_panorama.title, arrow.yaw, arrow.label), ("Зал", 10, "В зал"))
         self.assertEqual(Panorama.objects.get(title="Вход").north_offset, -102)
         self.assertIsNone(Panorama.objects.get(title="Зал").north_offset)
+
+
+class SeedContentTests(TestCase):
+    def test_real_content_replaces_demo_and_is_idempotent(self):
+        call_command("seed_demo", stdout=io.StringIO())
+        call_command("seed_content", stdout=io.StringIO())
+        call_command("seed_content", stdout=io.StringIO())
+        self.assertFalse(Exhibit.published.filter(title="Бортовой самописец Ту-154").exists())  # демо скрыто
+        self.assertEqual(Exhibit.published.filter(title="Пилотская кабина Ил-62").count(), 1)
+        self.assertFalse(TimelineEvent.objects.filter(title="Основан школьный музей").exists())
+        self.assertTrue(TimelineEvent.objects.filter(year="1998").exists())
+        page = self.client.get(reverse("museum:about")).content.decode()
+        self.assertIn("Шумаева", page)
+        self.assertIn("1998", page)
 
 
 class NotifyTests(TestCase):
