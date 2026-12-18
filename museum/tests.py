@@ -346,13 +346,18 @@ class ImageTests(TestCase):
         for name in ("a.jpg", "b.jpg"):
             (folder / name).write_bytes(image_bytes((4000, 2000)))
         (folder / "panoramas.json").write_text(
-            '[{"file": "a.jpg", "title": "Вход", "yaw": 140}, {"file": "b.jpg", "title": "Зал", "start": true}]',
+            '[{"file": "a.jpg", "title": "Вход", "yaw": 140, "north": -102, "links": [{"file": "b.jpg", "yaw": 10, "label": "В зал"}]},'
+            ' {"file": "b.jpg", "title": "Зал", "start": true}]',
             encoding="utf-8")
         call_command("import_panoramas", str(folder), stdout=io.StringIO())
         call_command("import_panoramas", str(folder), stdout=io.StringIO())  # повтор не плодит дубликаты
         self.assertEqual(Panorama.objects.count(), 2)
         self.assertEqual(Panorama.objects.get(is_start=True).title, "Зал")
         self.assertEqual(Panorama.objects.get(title="Вход").initial_yaw, 140)
+        arrow = Panorama.objects.get(title="Вход").hotspots.get()  # повтор заменил стрелку, а не добавил
+        self.assertEqual((arrow.target_panorama.title, arrow.yaw, arrow.label), ("Зал", 10, "В зал"))
+        self.assertEqual(Panorama.objects.get(title="Вход").north_offset, -102)
+        self.assertIsNone(Panorama.objects.get(title="Зал").north_offset)
 
 
 class NotifyTests(TestCase):

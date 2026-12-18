@@ -160,6 +160,11 @@ class Panorama(NormalizedImagesMixin, SluggedModel):
                                     validators=[MinValueValidator(-180), MaxValueValidator(180)])
     initial_pitch = models.FloatField("Начальный наклон (pitch)", default=0,
                                       validators=[MinValueValidator(-90), MaxValueValidator(90)])
+    north_offset = models.FloatField(
+        "Направление на «север», °", null=True, blank=True,
+        help_text="Поворот панорамы относительно общей схемы музея. Нужен, чтобы при переходе по стрелке "
+                  "взгляд сохранял направление движения. Заполняется командой import_panoramas; "
+                  "пусто — после перехода откроется начальный поворот.")
     order = models.PositiveIntegerField("Порядок", default=0)
     is_published = models.BooleanField("Опубликована", default=True)
     # Маленькая копия 1024×512: кнопки залов и размытая заставка, пока грузится полная панорама.
