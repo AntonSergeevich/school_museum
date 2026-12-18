@@ -17,6 +17,7 @@ sitemaps = {
 
 urlpatterns = [
     path("cabinet/", admin.site.urls),
+    path("studio/", include("studio.urls")),
     path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="sitemap"),
     path("favicon.ico", views.static_redirect, {"path": "img/favicon.ico"}),
     path("apple-touch-icon.png", views.static_redirect, {"path": "img/apple-touch-icon.png"}),

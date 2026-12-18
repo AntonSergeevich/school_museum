@@ -1,0 +1,33 @@
+{% extends "studio/base.html" %}
+{% block title %}{% if obj %}{{ obj.full_name }}{% else %}Новый человек{% endif %}{% endblock %}
+{% block content %}
+<nav class="crumbs"><a href="{% url 'studio:people' %}">← Люди трассы</a></nav>
+<div class="head">
+  <h1>{% if obj %}{{ obj.full_name }}{% else %}Новый человек{% endif %}</h1>
+  {% if obj and obj.is_published %}<a class="btn btn--ghost" href="{{ obj.get_absolute_url }}" target="_blank" rel="noopener">Смотреть на сайте ↗</a>{% endif %}
+</div>
+<form method="post" enctype="multipart/form-data" class="edit" data-dirty-guard>
+  {% csrf_token %}
+  <div class="edit__main card">
+    {% include "studio/_field.html" with field=form.full_name %}
+    {% include "studio/_field.html" with field=form.rank %}
+    <div class="cols">{% include "studio/_field.html" with field=form.birth_date %}{% include "studio/_field.html" with field=form.birth_place %}</div>
+    {% include "studio/_field.html" with field=form.awards %}
+    {% include "studio/_field.html" with field=form.biography %}
+  </div>
+  <div class="edit__side">
+    <div class="card">{% include "studio/_field.html" with field=form.portrait %}</div>
+    <div class="card">
+      {% include "studio/_field.html" with field=form.publication_checked %}
+      {% include "studio/_field.html" with field=form.is_published %}
+      {% include "studio/_field.html" with field=form.group %}
+      {% if obj.source_file %}<p><a href="{{ obj.source_file.url }}" target="_blank" rel="noopener">📄 Исходный документ (PDF)</a></p>{% endif %}
+    </div>
+  </div>
+  <div class="savebar">
+    <button class="btn btn--primary" type="submit" name="stay">Сохранить</button>
+    <button class="btn" type="submit">Сохранить и к списку</button>
+    {% if obj %}<button class="btn btn--danger" type="button" data-delete="{% url 'studio:api_delete' 'person' obj.pk %}" data-confirm="Удалить «{{ obj.full_name }}»? Это нельзя отменить." data-then="{% url 'studio:people' %}">Удалить</button>{% endif %}
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "studio/base.html" %}
+{% block title %}Люди трассы{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Люди трассы</h1>
+    <p class="muted">{{ people|length }} человек{% if hidden %}, скрыто с сайта: {{ hidden }}{% endif %}. Портрет можно бросить прямо на карточку.</p>
+  </div>
+  <a class="btn btn--primary" href="{% url 'studio:person_new' %}">＋ Добавить человека</a>
+</div>
+<div class="filter">
+  <input type="search" placeholder="Поиск по фамилии" data-filter=".person" aria-label="Поиск людей">
+  <div class="chips" data-chips>
+    <button type="button" class="chip is-on" data-show="all">Все</button>
+    <button type="button" class="chip" data-show="hidden">Скрытые</button>
+    <button type="button" class="chip" data-show="noportrait">Без портрета</button>
+  </div>
+</div>
+<div class="people-grid">
+  {% for p in people %}
+  <article class="person drop{% if not p.is_published %} is-hidden{% endif %}{% if not p.portrait %} no-portrait{% endif %}" data-drop="{% url 'studio:api_upload' 'person' p.pk %}" data-drop-img data-name="{{ p.full_name|lower }}">
+    <div class="person__img"><img {% if p.portrait %}src="{{ p.portrait.url }}"{% else %}hidden{% endif %} alt="" loading="lazy">{% if not p.portrait %}<span>{{ p.initials }}</span>{% endif %}</div>
+    <a class="person__name" href="{% url 'studio:person' p.pk %}">{{ p.full_name }}</a>
+    <small class="muted">{{ p.rank|truncatechars:60 }}</small>
+    <label class="switch" title="Показывать на сайте"><input type="checkbox" data-toggle="{% url 'studio:api_toggle' 'person' p.pk %}" data-field="is_published" {% if p.is_published %}checked{% endif %}><span></span>На сайте</label>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

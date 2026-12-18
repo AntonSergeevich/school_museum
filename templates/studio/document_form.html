@@ -1,0 +1,12 @@
+{% extends "studio/base.html" %}
+{% block title %}{{ obj.title }}{% endblock %}
+{% block content %}
+<nav class="crumbs"><a href="{% url 'studio:documents' %}">← Документы</a></nav>
+<h1>{{ obj.title }}</h1>
+<form method="post" class="edit edit--narrow card" data-dirty-guard>
+  {% csrf_token %}
+  {% for field in form %}{% include "studio/_field.html" %}{% endfor %}
+  <p><a href="{{ obj.file.url }}" target="_blank" rel="noopener">📄 Открыть файл</a></p>
+  <div class="savebar"><button class="btn btn--primary" type="submit">Сохранить</button></div>
+</form>
+{% endblock %}

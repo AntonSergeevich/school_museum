@@ -44,6 +44,11 @@ location = /cabinet/login/ {
     include /etc/nginx/proxy_params;
     proxy_pass http://unix:/run/museum/gunicorn.sock;
 }
+location = /studio/login/ {
+    limit_req zone=museum_post burst=5 nodelay;
+    include /etc/nginx/proxy_params;
+    proxy_pass http://unix:/run/museum/gunicorn.sock;
+}
 limit_req_status 429;
 error_page 429 /_429.html;
 location = /_429.html {

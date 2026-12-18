@@ -1,0 +1,32 @@
+{% extends "studio/base.html" %}
+{% block title %}Документы{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Документы</h1>
+    <p class="muted">Перетащите файлы (PDF, Word) в зону ниже — они появятся скрытыми, проверьте название и включите «На сайте».</p>
+  </div>
+</div>
+<div class="dropzone dropzone--big" data-drop="{% url 'studio:api_upload_new' 'document' %}" data-drop-doc data-multiple>
+  <span class="dropzone__text">📄 Перетащите документы сюда или нажмите, чтобы выбрать</span>
+</div>
+<div class="filter"><input type="search" placeholder="Фильтр по названию" data-filter=".doc" aria-label="Фильтр документов"></div>
+<div class="docs" data-new-docs></div>
+{% for topic, docs in groups %}
+<section class="group">
+  <h2 class="group__title">{{ topic }} <small class="muted">{{ docs|length }}</small></h2>
+  <div class="docs" data-sortable="document" data-url="{% url 'studio:api_reorder' 'document' %}">
+    {% for d in docs %}
+    <div class="doc card{% if not d.is_published %} is-hidden{% endif %}" data-id="{{ d.pk }}" data-name="{{ d.title|lower }}">
+      <span class="handle" aria-hidden="true">⠿</span>
+      <span class="doc__ext">{{ d.extension }}</span>
+      <a class="doc__title" href="{% url 'studio:document' d.pk %}">{{ d.title }}</a>
+      <a class="muted" href="{{ d.file.url }}" target="_blank" rel="noopener">открыть</a>
+      <label class="switch"><input type="checkbox" data-toggle="{% url 'studio:api_toggle' 'document' d.pk %}" data-field="is_published" {% if d.is_published %}checked{% endif %}><span></span>На сайте</label>
+      <button type="button" class="icon-btn" data-delete="{% url 'studio:api_delete' 'document' d.pk %}" data-confirm="Удалить документ «{{ d.title }}»?" title="Удалить">🗑</button>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

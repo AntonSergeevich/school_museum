@@ -1,0 +1,21 @@
+{% extends "studio/base.html" %}
+{% block title %}Разделы{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Разделы экспозиции</h1>
+    <p class="muted">Порядок разделов на сайте — как здесь. Обложку можно бросить прямо на карточку.</p>
+  </div>
+  <a class="btn btn--primary" href="{% url 'studio:hall_new' %}">＋ Новый раздел</a>
+</div>
+<div class="halls" data-sortable="hall" data-url="{% url 'studio:api_reorder' 'hall' %}">
+  {% for h in halls %}
+  <article class="hall card drop{% if not h.is_published %} is-hidden{% endif %}" data-id="{{ h.pk }}" data-drop="{% url 'studio:api_upload' 'hall' h.pk %}" data-drop-img>
+    <span class="handle" aria-hidden="true">⠿</span>
+    <div class="hall__img"><img {% if h.cover %}src="{{ h.cover.url }}"{% else %}hidden{% endif %} alt="">{% if not h.cover %}<span>🖼</span>{% endif %}</div>
+    <div class="hall__body"><a class="hall__title" href="{% url 'studio:hall' h.pk %}">{{ h.title }}</a><small class="muted">{{ h.flight_code }} · экспонатов: {{ h.n }}</small></div>
+    <label class="switch"><input type="checkbox" data-toggle="{% url 'studio:api_toggle' 'hall' h.pk %}" data-field="is_published" {% if h.is_published %}checked{% endif %}><span></span>На сайте</label>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "studio/base.html" %}
+{% block title %}Заявки{% endblock %}
+{% block content %}
+<h1>Заявки на экскурсию</h1>
+<div class="chips">
+  {% for s, label, n in tabs %}<a class="chip{% if status == s %} is-on{% endif %}" href="?status={{ s }}">{{ label }}{% if n %} <b>{{ n }}</b>{% endif %}</a>{% endfor %}
+  <a class="chip{% if status == 'all' %} is-on{% endif %}" href="?status=all">Все</a>
+</div>
+<div class="reqs">
+  {% for r in items %}
+  <article class="req card">
+    <div class="req__main">
+      <h3>{{ r.name }} <small class="muted">· {{ r.created_at|date:"j E Y, H:i" }}</small></h3>
+      <p><a href="tel:{{ r.phone }}">📞 {{ r.phone }}</a>{% if r.email %} · <a href="mailto:{{ r.email }}">✉ {{ r.email }}</a>{% endif %}</p>
+      <p>{% if r.group %}{{ r.group }}, {% endif %}{{ r.people }} чел.{% if r.desired_date %} · желаемая дата: <b>{{ r.desired_date|date:"j E, l" }}</b>{% endif %}</p>
+      {% if r.message %}<p class="muted">«{{ r.message }}»</p>{% endif %}
+    </div>
+    <label class="req__status">Статус
+      <select data-status="{% url 'studio:api_request_status' r.pk %}">
+        {% for s, label in statuses %}<option value="{{ s }}" {% if r.status == s %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </label>
+  </article>
+  {% empty %}<p class="muted">Здесь пока пусто.</p>{% endfor %}
+</div>
+{% endblock %}

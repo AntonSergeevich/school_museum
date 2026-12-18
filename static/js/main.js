@@ -662,7 +662,7 @@
     if (a.hasAttribute("download") || a.dataset.noRouter !== undefined) return false;
     var u = new URL(a.href, location.href);
     if (u.origin !== location.origin) return false;
-    if (/^\/(cabinet|admin|static|media|sitemap|robots|health)/.test(u.pathname) || /\.[a-z0-9]{2,5}$/i.test(u.pathname)) return false;
+    if (/^\/(cabinet|studio|admin|static|media|sitemap|robots|health)/.test(u.pathname) || /\.[a-z0-9]{2,5}$/i.test(u.pathname)) return false;
     if (u.pathname === location.pathname && u.search === location.search && u.hash) return false;  // якорь на этой же странице
     return u;
   }

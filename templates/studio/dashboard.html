@@ -1,0 +1,44 @@
+{% extends "studio/base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<h1>Здравствуйте{% if request.user.first_name %}, {{ request.user.first_name }}{% endif %}!</h1>
+<p class="muted lead">Здесь всё, что видно на сайте музея. Перетаскивайте карточки, чтобы поменять порядок, и бросайте фото прямо на карточку.</p>
+
+<div class="stats">
+  <a class="stat card" href="{% url 'studio:requests' %}"><b>{{ new_requests_count }}</b><span>новых заявок на экскурсию</span></a>
+  <a class="stat card" href="{% url 'studio:exhibits' %}"><b>{{ counts.exhibits }}</b><span>экспонатов{% if counts.exhibits_hidden %}, скрыто {{ counts.exhibits_hidden }}{% endif %}</span></a>
+  <a class="stat card" href="{% url 'studio:people' %}"><b>{{ counts.people }}</b><span>людей трассы{% if counts.people_hidden %}, скрыто {{ counts.people_hidden }}{% endif %}</span></a>
+  <a class="stat card" href="{% url 'studio:timeline' %}"><b>{{ counts.timeline }}</b><span>событий летописи</span></a>
+</div>
+
+<div class="quick">
+  <a class="btn btn--primary" href="{% url 'studio:exhibit_new' %}">＋ Добавить экспонат</a>
+  <a class="btn" href="{% url 'studio:person_new' %}">＋ Добавить человека</a>
+  <a class="btn" href="{% url 'studio:timeline' %}">＋ Событие в летопись</a>
+  <a class="btn" href="{% url 'studio:documents' %}">＋ Загрузить документ</a>
+</div>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Новые заявки</h2>
+    {% for r in new_requests %}
+      <a class="row" href="{% url 'studio:requests' %}"><b>{{ r.name }}</b> · {{ r.group|default:"" }} {{ r.people }} чел.{% if r.desired_date %} · {{ r.desired_date|date:"j E" }}{% endif %}<small class="muted">{{ r.created_at|date:"j E, H:i" }}</small></a>
+    {% empty %}<p class="muted">Новых заявок нет.</p>{% endfor %}
+  </section>
+  <section class="card">
+    <h2>Что стоит доделать</h2>
+    {% if no_photo %}
+      <p>Экспонаты без фото — перетащите снимок на карточку:</p>
+      <div class="mini-grid">
+        {% for ex in no_photo %}
+        <div class="mini drop" data-drop="{% url 'studio:api_upload' 'exhibit' ex.pk %}" data-drop-img>
+          <div class="mini__img"><img alt="" hidden><span>📷</span></div><a href="{% url 'studio:exhibit' ex.pk %}">{{ ex.title }}</a>
+        </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if people_no_portrait %}<p><a href="{% url 'studio:people' %}?filter=noportrait">Людей без портрета: {{ people_no_portrait }}</a></p>{% endif %}
+    {% if not no_photo and not people_no_portrait %}<p class="muted">Всё заполнено 👍</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

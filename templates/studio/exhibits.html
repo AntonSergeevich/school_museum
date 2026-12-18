@@ -1,0 +1,43 @@
+{% extends "studio/base.html" %}
+{% block title %}Экспонаты{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Экспонаты</h1>
+    <p class="muted">Перетащите карточку, чтобы поменять порядок или перенести экспонат в другой раздел. Фото можно бросить прямо на карточку.</p>
+  </div>
+  <a class="btn btn--primary" href="{% url 'studio:exhibit_new' %}">＋ Добавить экспонат</a>
+</div>
+<div class="filter">
+  <input type="search" placeholder="Фильтр по названию" data-filter=".tile" aria-label="Фильтр экспонатов">
+</div>
+{% for g in groups %}
+{% if g.hall or g.items %}
+<section class="group">
+  <h2 class="group__title">{% if g.hall %}{{ g.hall.title }}{% if not g.hall.is_published %} <span class="tag">скрыт</span>{% endif %}{% else %}Без раздела{% endif %}
+    <small class="muted" data-count>{{ g.items|length }}</small>
+    {% if g.hall %}<a class="link-small" href="{% url 'studio:exhibit_new' %}?hall={{ g.hall.pk }}">＋ сюда</a>{% endif %}</h2>
+  <div class="tiles" data-sortable="exhibit" data-group="{{ g.hall.pk|default:'' }}" data-url="{% url 'studio:api_reorder' 'exhibit' %}">
+    {% for ex in g.items %}
+    <article class="tile drop{% if not ex.is_published %} is-hidden{% endif %}" data-id="{{ ex.pk }}" data-drop="{% url 'studio:api_upload' 'exhibit' ex.pk %}" data-drop-img>
+      <div class="tile__img">
+        <img {% if ex.image %}src="{{ ex.image.url }}"{% else %}hidden{% endif %} alt="" loading="lazy">
+        {% if not ex.image %}<span class="tile__ph">📷<small>Перетащите фото</small></span>{% endif %}
+        <span class="handle" title="Потяните, чтобы переставить" aria-hidden="true">⠿</span>
+      </div>
+      <div class="tile__body">
+        <a class="tile__title" href="{% url 'studio:exhibit' ex.pk %}">{{ ex.title }}</a>
+        <small class="muted">{{ ex.period }}</small>
+      </div>
+      <div class="tile__foot">
+        <label class="switch" title="Показывать на сайте"><input type="checkbox" data-toggle="{% url 'studio:api_toggle' 'exhibit' ex.pk %}" data-field="is_published" {% if ex.is_published %}checked{% endif %}><span></span>На сайте</label>
+        <label class="star" title="Показывать на главной"><input type="checkbox" data-toggle="{% url 'studio:api_toggle' 'exhibit' ex.pk %}" data-field="is_featured" {% if ex.is_featured %}checked{% endif %}><span>★</span></label>
+      </div>
+    </article>
+    {% endfor %}
+    <p class="tiles__empty muted">Перетащите сюда экспонат</p>
+  </div>
+</section>
+{% endif %}
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% if field.field.widget.input_type == "checkbox" %}
+<label class="check{% if field.errors %} has-error{% endif %}">{{ field }}<span>{{ field.label }}{% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}</span></label>
+{% for e in field.errors %}<p class="error">{{ e }}</p>{% endfor %}
+{% elif field.field.widget.input_type == "file" %}
+<div class="field">
+  <span>{{ field.label }}</span>
+  <label class="dropzone" data-file-drop>
+    {{ field }}
+    {% with v=field.value %}
+    <img class="dropzone__preview" alt="" {% if v and v.url %}src="{{ v.url }}"{% else %}hidden{% endif %}>
+    {% endwith %}
+    <span class="dropzone__text">Перетащите фото сюда или нажмите, чтобы выбрать</span>
+  </label>
+  {% for e in field.errors %}<p class="error">{{ e }}</p>{% endfor %}
+</div>
+{% else %}
+<label class="field{% if field.errors %} has-error{% endif %}">
+  <span>{{ field.label }}{% if field.field.required %} <b class="req">*</b>{% endif %}</span>
+  {{ field }}
+  {% if field.help_text %}<small class="muted">{{ field.help_text }}</small>{% endif %}
+  {% for e in field.errors %}<p class="error">{{ e }}</p>{% endfor %}
+</label>
+{% endif %}

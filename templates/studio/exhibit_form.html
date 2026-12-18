@@ -1,0 +1,64 @@
+{% extends "studio/base.html" %}
+{% block title %}{% if obj %}{{ obj.title }}{% else %}Новый экспонат{% endif %}{% endblock %}
+{% block content %}
+<nav class="crumbs"><a href="{% url 'studio:exhibits' %}">← Экспонаты</a></nav>
+<div class="head">
+  <h1>{% if obj %}{{ obj.title }}{% else %}Новый экспонат{% endif %}</h1>
+  {% if obj %}<a class="btn btn--ghost" href="{{ obj.get_absolute_url }}" target="_blank" rel="noopener">Смотреть на сайте ↗</a>{% endif %}
+</div>
+<form method="post" enctype="multipart/form-data" class="edit" data-dirty-guard>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="toast toast--error">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="edit__main card">
+    {% include "studio/_field.html" with field=form.title %}
+    <div class="cols">{% include "studio/_field.html" with field=form.hall %}{% include "studio/_field.html" with field=form.period %}</div>
+    {% include "studio/_field.html" with field=form.short %}
+    {% include "studio/_field.html" with field=form.description %}
+    <div class="cols">{% include "studio/_field.html" with field=form.inventory_number %}{% include "studio/_field.html" with field=form.provenance %}</div>
+  </div>
+  <div class="edit__side">
+    <div class="card">{% include "studio/_field.html" with field=form.image %}</div>
+    <div class="card">
+      {% include "studio/_field.html" with field=form.is_published %}
+      {% include "studio/_field.html" with field=form.is_featured %}
+      {% include "studio/_field.html" with field=form.sky_silhouette %}
+      {% include "studio/_field.html" with field=form.pd_consent %}
+    </div>
+  </div>
+  <div class="savebar">
+    <button class="btn btn--primary" type="submit" name="stay">Сохранить</button>
+    <button class="btn" type="submit">Сохранить и к списку</button>
+    {% if obj %}<button class="btn btn--danger" type="button" data-delete="{% url 'studio:api_delete' 'exhibit' obj.pk %}" data-confirm="Удалить экспонат «{{ obj.title }}»? Это нельзя отменить." data-then="{% url 'studio:exhibits' %}">Удалить</button>{% endif %}
+  </div>
+</form>
+
+{% if obj %}
+<section class="card gallery-card">
+  <h2>Дополнительные фото</h2>
+  <p class="muted">Перетащите сюда сразу несколько снимков. Порядок меняется перетаскиванием, подпись — щелчком по ней.</p>
+  <div class="gallery" data-sortable="photo" data-url="{% url 'studio:api_reorder' 'photo' %}">
+    {% for im in photos %}
+    <figure class="photo" data-id="{{ im.pk }}">
+      <img src="{{ im.image.url }}" alt="" loading="lazy">
+      <span class="handle" aria-hidden="true">⠿</span>
+      <figcaption contenteditable="plaintext-only" data-caption="{% url 'studio:api_photo_caption' im.pk %}" data-placeholder="Подпись…">{{ im.caption }}</figcaption>
+      <div class="photo__actions">
+        <button type="button" data-main="{% url 'studio:api_photo_main' im.pk %}" title="Сделать главным">★</button>
+        <button type="button" data-delete="{% url 'studio:api_delete' 'photo' im.pk %}" data-confirm="Удалить это фото?" title="Удалить">🗑</button>
+      </div>
+    </figure>
+    {% endfor %}
+  </div>
+  <div class="dropzone dropzone--big" data-drop="{% url 'studio:api_upload' 'photo' obj.pk %}" data-drop-gallery data-multiple>
+    <span class="dropzone__text">📷 Перетащите фото сюда или нажмите, чтобы выбрать</span>
+  </div>
+  <template id="photo-tpl">
+    <figure class="photo" data-id="">
+      <img src="" alt=""><span class="handle" aria-hidden="true">⠿</span>
+      <figcaption contenteditable="plaintext-only" data-caption="" data-placeholder="Подпись…"></figcaption>
+      <div class="photo__actions"><button type="button" data-main="" title="Сделать главным">★</button><button type="button" data-delete="" data-confirm="Удалить это фото?" title="Удалить">🗑</button></div>
+    </figure>
+  </template>
+</section>
+{% endif %}
+{% endblock %}

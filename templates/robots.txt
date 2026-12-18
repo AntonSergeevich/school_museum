@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /cabinet/
+Disallow: /studio/
 Disallow: /visit/
 Sitemap: {{ request.scheme }}://{{ request.get_host }}/sitemap.xml

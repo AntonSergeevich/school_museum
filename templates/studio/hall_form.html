@@ -1,0 +1,20 @@
+{% extends "studio/base.html" %}
+{% block title %}{% if obj %}{{ obj.title }}{% else %}Новый раздел{% endif %}{% endblock %}
+{% block content %}
+<nav class="crumbs"><a href="{% url 'studio:halls' %}">← Разделы</a></nav>
+<h1>{% if obj %}{{ obj.title }}{% else %}Новый раздел{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="edit" data-dirty-guard>
+  {% csrf_token %}
+  <div class="edit__main card">
+    {% include "studio/_field.html" with field=form.title %}
+    {% include "studio/_field.html" with field=form.subtitle %}
+    {% include "studio/_field.html" with field=form.flight_code %}
+    {% include "studio/_field.html" with field=form.description %}
+  </div>
+  <div class="edit__side">
+    <div class="card">{% include "studio/_field.html" with field=form.cover %}</div>
+    <div class="card">{% include "studio/_field.html" with field=form.is_published %}</div>
+  </div>
+  <div class="savebar"><button class="btn btn--primary" type="submit">Сохранить</button></div>
+</form>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "studio/base.html" %}
+{% block title %}Летопись{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Летопись</h1>
+    <p class="muted">Правьте прямо в списке — сохраняется само. Порядок на сайте такой же, как здесь: тяните за ⠿.</p>
+  </div>
+  <button class="btn btn--primary" type="button" data-tl-add>＋ Новое событие</button>
+</div>
+<div class="tl" data-sortable="timeline" data-url="{% url 'studio:api_reorder' 'timeline' %}" data-save="{% url 'studio:api_timeline' %}">
+  {% for ev in events %}
+  <div class="tl__row card" data-id="{{ ev.pk }}">
+    <span class="handle" title="Потяните, чтобы переставить">⠿</span>
+    <input class="tl__year" value="{{ ev.year }}" placeholder="Год" aria-label="Год" maxlength="20">
+    <div class="tl__text">
+      <input class="tl__title" value="{{ ev.title }}" placeholder="Что произошло" aria-label="Событие" maxlength="200">
+      <textarea class="tl__desc" rows="2" placeholder="Подробнее (необязательно)" aria-label="Описание">{{ ev.text }}</textarea>
+    </div>
+    <span class="tl__state" aria-live="polite"></span>
+    <button type="button" class="icon-btn" data-delete="{% url 'studio:api_delete' 'timeline' ev.pk %}" data-confirm="Удалить событие «{{ ev.title }}»?" title="Удалить">🗑</button>
+  </div>
+  {% endfor %}
+</div>
+<template id="tl-tpl">
+  <div class="tl__row card" data-id="">
+    <span class="handle" title="Потяните, чтобы переставить">⠿</span>
+    <input class="tl__year" placeholder="Год" aria-label="Год" maxlength="20">
+    <div class="tl__text"><input class="tl__title" placeholder="Что произошло" aria-label="Событие" maxlength="200"><textarea class="tl__desc" rows="2" placeholder="Подробнее (необязательно)" aria-label="Описание"></textarea></div>
+    <span class="tl__state" aria-live="polite"></span>
+    <button type="button" class="icon-btn" data-delete="" data-confirm="Удалить это событие?" title="Удалить">🗑</button>
+  </div>
+</template>
+{% endblock %}
