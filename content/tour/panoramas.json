@@ -1,0 +1,901 @@
+[
+ {
+  "file": "01-osnovnaya-ekspoziciya.jpg",
+  "title": "Основная экспозиция",
+  "start": true,
+  "yaw": 0,
+  "source": "IMG_..._029.insp",
+  "north": 0.0,
+  "links": [
+   {
+    "file": "15-steklyannaya-vitrina.jpg",
+    "yaw": 112.2,
+    "pitch": -28,
+    "label": "Стеклянная витрина у окна"
+   },
+   {
+    "file": "07-istoriya.jpg",
+    "yaw": -19.1,
+    "pitch": -28,
+    "label": "История развития авиации в Красноярском крае"
+   },
+   {
+    "file": "24-stend-1980-1993.jpg",
+    "yaw": 24.0,
+    "pitch": -28,
+    "label": "Стенд «Авиация края 1980–1993»"
+   },
+   {
+    "file": "22-forma-bortprovodnicy.jpg",
+    "yaw": -84.0,
+    "pitch": -28,
+    "label": "Форма бортпроводницы"
+   },
+   {
+    "file": "09-diorama.jpg",
+    "yaw": 141.9,
+    "pitch": -28,
+    "label": "Диорама и витрины у окон"
+   },
+   {
+    "file": "21-stend-s-fotografiyami.jpg",
+    "yaw": -114.0,
+    "pitch": -28,
+    "label": "Стенд с фотографиями"
+   }
+  ]
+ },
+ {
+  "file": "02-vhod.jpg",
+  "title": "Вход в музей",
+  "start": false,
+  "yaw": 140,
+  "source": "IMG_..._031.insp",
+  "north": -104.7,
+  "links": [
+   {
+    "file": "25-koridor.jpg",
+    "yaw": -38,
+    "pitch": -24,
+    "label": "В коридор"
+   },
+   {
+    "file": "19-u-dveri.jpg",
+    "yaw": 150.9,
+    "pitch": -19.0,
+    "label": "у двери"
+   },
+   {
+    "file": "22-forma-bortprovodnicy.jpg",
+    "yaw": 115.5,
+    "pitch": -10,
+    "label": "Форма бортпроводницы"
+   }
+  ]
+ },
+ {
+  "file": "03-vid-ot-okna.jpg",
+  "title": "Зал: вид от окна",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._030.insp",
+  "north": -7.1,
+  "links": [
+   {
+    "file": "20-forma-letchika.jpg",
+    "yaw": -71.7,
+    "pitch": -28,
+    "label": "Витрина с формой лётчика"
+   },
+   {
+    "file": "17-u-doski.jpg",
+    "yaw": 128.8,
+    "pitch": -28,
+    "label": "у доски"
+   },
+   {
+    "file": "16-u-dioramy.jpg",
+    "yaw": 90.5,
+    "pitch": -28,
+    "label": "у диорамы"
+   },
+   {
+    "file": "09-diorama.jpg",
+    "yaw": 62.2,
+    "pitch": -28,
+    "label": "Диорама и витрины у окон"
+   },
+   {
+    "file": "04-markirev.jpg",
+    "yaw": -116.3,
+    "pitch": -28,
+    "label": "Стенд А. М. Маркирьева"
+   },
+   {
+    "file": "18-u-pulta.jpg",
+    "yaw": 170.5,
+    "pitch": -25.9,
+    "label": "у диспетчерского пульта"
+   }
+  ]
+ },
+ {
+  "file": "04-markirev.jpg",
+  "title": "Стенд А. М. Маркирьева",
+  "start": false,
+  "yaw": -126,
+  "source": "IMG_..._019.insp",
+  "north": -1.3,
+  "links": [
+   {
+    "file": "20-forma-letchika.jpg",
+    "yaw": 7.0,
+    "pitch": -28,
+    "label": "Витрина с формой лётчика"
+   },
+   {
+    "file": "19-u-dveri.jpg",
+    "yaw": 156.3,
+    "pitch": -28,
+    "label": "у двери"
+   },
+   {
+    "file": "03-vid-ot-okna.jpg",
+    "yaw": 58.0,
+    "pitch": -28,
+    "label": "вид от окна"
+   },
+   {
+    "file": "18-u-pulta.jpg",
+    "yaw": 119.7,
+    "pitch": -24.0,
+    "label": "у диспетчерского пульта"
+   },
+   {
+    "file": "17-u-doski.jpg",
+    "yaw": 87.3,
+    "pitch": -21.3,
+    "label": "у доски"
+   }
+  ]
+ },
+ {
+  "file": "05-vitriny.jpg",
+  "title": "Витрины с документами и фотографиями",
+  "start": false,
+  "yaw": -93,
+  "source": "IMG_..._021.insp",
+  "north": -9.7,
+  "links": [
+   {
+    "file": "20-forma-letchika.jpg",
+    "yaw": 174.8,
+    "pitch": -28,
+    "label": "Витрина с формой лётчика"
+   },
+   {
+    "file": "21-stend-s-fotografiyami.jpg",
+    "yaw": 2.7,
+    "pitch": -28,
+    "label": "Стенд с фотографиями"
+   },
+   {
+    "file": "03-vid-ot-okna.jpg",
+    "yaw": 125.7,
+    "pitch": -28,
+    "label": "вид от окна"
+   },
+   {
+    "file": "01-osnovnaya-ekspoziciya.jpg",
+    "yaw": 53.1,
+    "pitch": -24.0,
+    "label": "Основная экспозиция"
+   }
+  ]
+ },
+ {
+  "file": "06-forma.jpg",
+  "title": "Форма гражданской авиации",
+  "start": false,
+  "yaw": -90,
+  "source": "IMG_..._025.insp",
+  "north": 86.5,
+  "links": [
+   {
+    "file": "23-knizhnyy-shkaf.jpg",
+    "yaw": 132.4,
+    "pitch": -28,
+    "label": "Книжный шкаф и форма пилота"
+   },
+   {
+    "file": "07-istoriya.jpg",
+    "yaw": 7.5,
+    "pitch": -28,
+    "label": "История развития авиации в Красноярском крае"
+   },
+   {
+    "file": "01-osnovnaya-ekspoziciya.jpg",
+    "yaw": 47.7,
+    "pitch": -27.9,
+    "label": "Основная экспозиция"
+   },
+   {
+    "file": "05-vitriny.jpg",
+    "yaw": 97.1,
+    "pitch": -18.7,
+    "label": "Витрины с документами и фотографиями"
+   }
+  ]
+ },
+ {
+  "file": "07-istoriya.jpg",
+  "title": "История развития авиации в Красноярском крае",
+  "start": false,
+  "yaw": -93,
+  "source": "IMG_..._026.insp",
+  "north": 95.0,
+  "links": [
+   {
+    "file": "06-forma.jpg",
+    "yaw": 178.9,
+    "pitch": -28,
+    "label": "Форма гражданской авиации"
+   },
+   {
+    "file": "24-stend-1980-1993.jpg",
+    "yaw": -7.6,
+    "pitch": -28,
+    "label": "Стенд «Авиация края 1980–1993»"
+   },
+   {
+    "file": "01-osnovnaya-ekspoziciya.jpg",
+    "yaw": 65.9,
+    "pitch": -28,
+    "label": "Основная экспозиция"
+   },
+   {
+    "file": "22-forma-bortprovodnicy.jpg",
+    "yaw": 132.7,
+    "pitch": -28,
+    "label": "Форма бортпроводницы"
+   }
+  ]
+ },
+ {
+  "file": "08-pribory.jpg",
+  "title": "Авиационные приборы",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._028.insp",
+  "north": -0.6,
+  "links": [
+   {
+    "file": "24-stend-1980-1993.jpg",
+    "yaw": -86.0,
+    "pitch": -28,
+    "label": "Стенд «Авиация края 1980–1993»"
+   },
+   {
+    "file": "14-vitrina-u-okna.jpg",
+    "yaw": -170.6,
+    "pitch": -28,
+    "label": "Витрина с находками у окна"
+   },
+   {
+    "file": "01-osnovnaya-ekspoziciya.jpg",
+    "yaw": -129.9,
+    "pitch": -27.5,
+    "label": "Основная экспозиция"
+   }
+  ]
+ },
+ {
+  "file": "09-diorama.jpg",
+  "title": "Диорама и витрины у окон",
+  "start": false,
+  "yaw": 92,
+  "source": "IMG_..._013.insp",
+  "north": -0.6,
+  "links": [
+   {
+    "file": "16-u-dioramy.jpg",
+    "yaw": 168.4,
+    "pitch": -28,
+    "label": "у диорамы"
+   },
+   {
+    "file": "15-steklyannaya-vitrina.jpg",
+    "yaw": 3.4,
+    "pitch": -28,
+    "label": "Стеклянная витрина у окна"
+   },
+   {
+    "file": "03-vid-ot-okna.jpg",
+    "yaw": -124.3,
+    "pitch": -28,
+    "label": "вид от окна"
+   },
+   {
+    "file": "01-osnovnaya-ekspoziciya.jpg",
+    "yaw": -37.6,
+    "pitch": -28,
+    "label": "Основная экспозиция"
+   }
+  ]
+ },
+ {
+  "file": "10-dispetcherskiy-pult.jpg",
+  "title": "Диспетчерский пульт",
+  "start": false,
+  "yaw": 56,
+  "source": "IMG_..._017.insp",
+  "north": 89.2,
+  "links": [
+   {
+    "file": "19-u-dveri.jpg",
+    "yaw": -169.1,
+    "pitch": -28,
+    "label": "у двери"
+   },
+   {
+    "file": "18-u-pulta.jpg",
+    "yaw": -24.9,
+    "pitch": -28,
+    "label": "у диспетчерского пульта"
+   },
+   {
+    "file": "04-markirev.jpg",
+    "yaw": -121.4,
+    "pitch": -28,
+    "label": "Стенд А. М. Маркирьева"
+   },
+   {
+    "file": "03-vid-ot-okna.jpg",
+    "yaw": -79.7,
+    "pitch": -21.9,
+    "label": "вид от окна"
+   }
+  ]
+ },
+ {
+  "file": "11-kabina-vhod.jpg",
+  "title": "Кабина Ил-62: вход",
+  "start": false,
+  "yaw": 180,
+  "source": "IMG_..._034.insp",
+  "north": 0.0,
+  "links": [
+   {
+    "file": "26-kabina-u-dveri.jpg",
+    "yaw": -59.3,
+    "pitch": -28,
+    "label": "у двери"
+   },
+   {
+    "file": "27-kabina-vid-k-dveri.jpg",
+    "yaw": 71.2,
+    "pitch": -28,
+    "label": "вид к двери"
+   },
+   {
+    "file": "12-kabina-piloty.jpg",
+    "yaw": 137.2,
+    "pitch": -28,
+    "label": "места пилотов"
+   },
+   {
+    "file": "13-kabina-pribornaya-doska.jpg",
+    "yaw": -143.8,
+    "pitch": -28,
+    "label": "приборная доска"
+   }
+  ]
+ },
+ {
+  "file": "12-kabina-piloty.jpg",
+  "title": "Кабина Ил-62: места пилотов",
+  "start": false,
+  "yaw": -110,
+  "source": "IMG_..._036.insp",
+  "north": -7.7,
+  "links": [
+   {
+    "file": "11-kabina-vhod.jpg",
+    "yaw": -35.1,
+    "pitch": -28,
+    "label": "вход"
+   },
+   {
+    "file": "27-kabina-vid-k-dveri.jpg",
+    "yaw": 17.0,
+    "pitch": -28,
+    "label": "вид к двери"
+   },
+   {
+    "file": "13-kabina-pribornaya-doska.jpg",
+    "yaw": -85.8,
+    "pitch": -28,
+    "label": "приборная доска"
+   }
+  ]
+ },
+ {
+  "file": "13-kabina-pribornaya-doska.jpg",
+  "title": "Кабина Ил-62: приборная доска",
+  "start": false,
+  "yaw": -25,
+  "source": "IMG_..._037.insp",
+  "north": 174.7,
+  "links": [
+   {
+    "file": "11-kabina-vhod.jpg",
+    "yaw": -138.5,
+    "pitch": -28,
+    "label": "вход"
+   },
+   {
+    "file": "26-kabina-u-dveri.jpg",
+    "yaw": -169.5,
+    "pitch": -28,
+    "label": "у двери"
+   },
+   {
+    "file": "12-kabina-piloty.jpg",
+    "yaw": -88.2,
+    "pitch": -28,
+    "label": "места пилотов"
+   }
+  ]
+ },
+ {
+  "file": "14-vitrina-u-okna.jpg",
+  "title": "Витрина с находками у окна",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._011.insp",
+  "north": 0.2,
+  "links": [
+   {
+    "file": "15-steklyannaya-vitrina.jpg",
+    "yaw": -166.9,
+    "pitch": -28,
+    "label": "Стеклянная витрина у окна"
+   },
+   {
+    "file": "08-pribory.jpg",
+    "yaw": 8.6,
+    "pitch": -28,
+    "label": "Авиационные приборы"
+   },
+   {
+    "file": "01-osnovnaya-ekspoziciya.jpg",
+    "yaw": -90.5,
+    "pitch": -28,
+    "label": "Основная экспозиция"
+   },
+   {
+    "file": "24-stend-1980-1993.jpg",
+    "yaw": -28.3,
+    "pitch": -28,
+    "label": "Стенд «Авиация края 1980–1993»"
+   }
+  ]
+ },
+ {
+  "file": "15-steklyannaya-vitrina.jpg",
+  "title": "Стеклянная витрина у окна",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._012.insp",
+  "north": 7.6,
+  "links": [
+   {
+    "file": "14-vitrina-u-okna.jpg",
+    "yaw": 5.7,
+    "pitch": -28,
+    "label": "Витрина с находками у окна"
+   },
+   {
+    "file": "09-diorama.jpg",
+    "yaw": 175.2,
+    "pitch": -28,
+    "label": "Диорама и витрины у окон"
+   },
+   {
+    "file": "01-osnovnaya-ekspoziciya.jpg",
+    "yaw": -75.4,
+    "pitch": -28,
+    "label": "Основная экспозиция"
+   },
+   {
+    "file": "05-vitriny.jpg",
+    "yaw": -120.8,
+    "pitch": -18.8,
+    "label": "Витрины с документами и фотографиями"
+   }
+  ]
+ },
+ {
+  "file": "16-u-dioramy.jpg",
+  "title": "Зал: у диорамы",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._014.insp",
+  "north": 5.5,
+  "links": [
+   {
+    "file": "09-diorama.jpg",
+    "yaw": -17.7,
+    "pitch": -28,
+    "label": "Диорама и витрины у окон"
+   },
+   {
+    "file": "17-u-doski.jpg",
+    "yaw": -170.0,
+    "pitch": -28,
+    "label": "у доски"
+   },
+   {
+    "file": "03-vid-ot-okna.jpg",
+    "yaw": -102.1,
+    "pitch": -28,
+    "label": "вид от окна"
+   },
+   {
+    "file": "22-forma-bortprovodnicy.jpg",
+    "yaw": -57.0,
+    "pitch": -15.1,
+    "label": "Форма бортпроводницы"
+   }
+  ]
+ },
+ {
+  "file": "17-u-doski.jpg",
+  "title": "Зал: у доски",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._015.insp",
+  "north": 15.3,
+  "links": [
+   {
+    "file": "16-u-dioramy.jpg",
+    "yaw": 0.2,
+    "pitch": -28,
+    "label": "у диорамы"
+   },
+   {
+    "file": "18-u-pulta.jpg",
+    "yaw": -170.0,
+    "pitch": -28,
+    "label": "у диспетчерского пульта"
+   },
+   {
+    "file": "03-vid-ot-okna.jpg",
+    "yaw": -73.6,
+    "pitch": -28,
+    "label": "вид от окна"
+   },
+   {
+    "file": "04-markirev.jpg",
+    "yaw": -109.4,
+    "pitch": -21.3,
+    "label": "Стенд А. М. Маркирьева"
+   }
+  ]
+ },
+ {
+  "file": "18-u-pulta.jpg",
+  "title": "Зал: у диспетчерского пульта",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._016.insp",
+  "north": 87.3,
+  "links": [
+   {
+    "file": "10-dispetcherskiy-pult.jpg",
+    "yaw": 157.0,
+    "pitch": -28,
+    "label": "Диспетчерский пульт"
+   },
+   {
+    "file": "17-u-doski.jpg",
+    "yaw": -62.0,
+    "pitch": -28,
+    "label": "у доски"
+   },
+   {
+    "file": "03-vid-ot-okna.jpg",
+    "yaw": -103.9,
+    "pitch": -25.9,
+    "label": "вид от окна"
+   },
+   {
+    "file": "04-markirev.jpg",
+    "yaw": -148.9,
+    "pitch": -24.0,
+    "label": "Стенд А. М. Маркирьева"
+   }
+  ]
+ },
+ {
+  "file": "19-u-dveri.jpg",
+  "title": "Зал: у двери",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._018.insp",
+  "north": 89.9,
+  "links": [
+   {
+    "file": "10-dispetcherskiy-pult.jpg",
+    "yaw": 10.2,
+    "pitch": -28,
+    "label": "Диспетчерский пульт"
+   },
+   {
+    "file": "04-markirev.jpg",
+    "yaw": -115.0,
+    "pitch": -28,
+    "label": "Стенд А. М. Маркирьева"
+   },
+   {
+    "file": "03-vid-ot-okna.jpg",
+    "yaw": -74.1,
+    "pitch": -21.8,
+    "label": "вид от окна"
+   },
+   {
+    "file": "02-vhod.jpg",
+    "yaw": 136.2,
+    "pitch": -19.0,
+    "label": "Вход в музей"
+   }
+  ]
+ },
+ {
+  "file": "20-forma-letchika.jpg",
+  "title": "Витрина с формой лётчика",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._020.insp",
+  "north": -7.7,
+  "links": [
+   {
+    "file": "05-vitriny.jpg",
+    "yaw": -7.2,
+    "pitch": -28,
+    "label": "Витрины с документами и фотографиями"
+   },
+   {
+    "file": "04-markirev.jpg",
+    "yaw": -166.7,
+    "pitch": -28,
+    "label": "Стенд А. М. Маркирьева"
+   },
+   {
+    "file": "03-vid-ot-okna.jpg",
+    "yaw": 108.9,
+    "pitch": -28,
+    "label": "вид от окна"
+   },
+   {
+    "file": "01-osnovnaya-ekspoziciya.jpg",
+    "yaw": 42.6,
+    "pitch": -21.8,
+    "label": "Основная экспозиция"
+   }
+  ]
+ },
+ {
+  "file": "21-stend-s-fotografiyami.jpg",
+  "title": "Стенд с фотографиями",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._022.insp",
+  "north": -28.5,
+  "links": [
+   {
+    "file": "05-vitriny.jpg",
+    "yaw": -158.5,
+    "pitch": -28,
+    "label": "Витрины с документами и фотографиями"
+   },
+   {
+    "file": "22-forma-bortprovodnicy.jpg",
+    "yaw": 29.9,
+    "pitch": -28,
+    "label": "Форма бортпроводницы"
+   },
+   {
+    "file": "01-osnovnaya-ekspoziciya.jpg",
+    "yaw": 94.5,
+    "pitch": -28,
+    "label": "Основная экспозиция"
+   },
+   {
+    "file": "03-vid-ot-okna.jpg",
+    "yaw": 164.9,
+    "pitch": -24.8,
+    "label": "вид от окна"
+   }
+  ]
+ },
+ {
+  "file": "22-forma-bortprovodnicy.jpg",
+  "title": "Форма бортпроводницы",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._023.insp",
+  "north": -28.1,
+  "links": [
+   {
+    "file": "23-knizhnyy-shkaf.jpg",
+    "yaw": 26.5,
+    "pitch": -28,
+    "label": "Книжный шкаф и форма пилота"
+   },
+   {
+    "file": "21-stend-s-fotografiyami.jpg",
+    "yaw": -150.5,
+    "pitch": -28,
+    "label": "Стенд с фотографиями"
+   },
+   {
+    "file": "07-istoriya.jpg",
+    "yaw": 75.8,
+    "pitch": -28,
+    "label": "История развития авиации в Красноярском крае"
+   },
+   {
+    "file": "01-osnovnaya-ekspoziciya.jpg",
+    "yaw": 124.1,
+    "pitch": -28,
+    "label": "Основная экспозиция"
+   },
+   {
+    "file": "16-u-dioramy.jpg",
+    "yaw": 156.6,
+    "pitch": -15.1,
+    "label": "у диорамы"
+   }
+  ]
+ },
+ {
+  "file": "23-knizhnyy-shkaf.jpg",
+  "title": "Книжный шкаф и форма пилота",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._024.insp",
+  "north": -4.2,
+  "links": [
+   {
+    "file": "06-forma.jpg",
+    "yaw": 43.0,
+    "pitch": -28,
+    "label": "Форма гражданской авиации"
+   },
+   {
+    "file": "22-forma-bortprovodnicy.jpg",
+    "yaw": -177.3,
+    "pitch": -28,
+    "label": "Форма бортпроводницы"
+   },
+   {
+    "file": "07-istoriya.jpg",
+    "yaw": 80.3,
+    "pitch": -28,
+    "label": "История развития авиации в Красноярском крае"
+   },
+   {
+    "file": "01-osnovnaya-ekspoziciya.jpg",
+    "yaw": 124.3,
+    "pitch": -27.7,
+    "label": "Основная экспозиция"
+   }
+  ]
+ },
+ {
+  "file": "24-stend-1980-1993.jpg",
+  "title": "Стенд «Авиация края 1980–1993»",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._027.insp",
+  "north": 79.8,
+  "links": [
+   {
+    "file": "08-pribory.jpg",
+    "yaw": 13.6,
+    "pitch": -28,
+    "label": "Авиационные приборы"
+   },
+   {
+    "file": "07-istoriya.jpg",
+    "yaw": -172.5,
+    "pitch": -28,
+    "label": "История развития авиации в Красноярском крае"
+   },
+   {
+    "file": "01-osnovnaya-ekspoziciya.jpg",
+    "yaw": 124.2,
+    "pitch": -28,
+    "label": "Основная экспозиция"
+   },
+   {
+    "file": "14-vitrina-u-okna.jpg",
+    "yaw": 72.1,
+    "pitch": -28,
+    "label": "Витрина с находками у окна"
+   }
+  ]
+ },
+ {
+  "file": "25-koridor.jpg",
+  "title": "Коридор у входа в музей",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._032.insp",
+  "links": [
+   {
+    "file": "02-vhod.jpg",
+    "yaw": 176,
+    "pitch": -18,
+    "label": "В музей"
+   },
+   {
+    "file": "26-kabina-u-dveri.jpg",
+    "yaw": 84,
+    "pitch": -8,
+    "label": "В кабину Ил-62"
+   }
+  ]
+ },
+ {
+  "file": "26-kabina-u-dveri.jpg",
+  "title": "Кабина Ил-62: у двери",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._033.insp",
+  "north": -1.0,
+  "links": [
+   {
+    "file": "25-koridor.jpg",
+    "yaw": 14,
+    "pitch": -35,
+    "label": "В коридор"
+   },
+   {
+    "file": "11-kabina-vhod.jpg",
+    "yaw": 121.8,
+    "pitch": -28,
+    "label": "вход"
+   },
+   {
+    "file": "13-kabina-pribornaya-doska.jpg",
+    "yaw": -173.8,
+    "pitch": -28,
+    "label": "приборная доска"
+   }
+  ]
+ },
+ {
+  "file": "27-kabina-vid-k-dveri.jpg",
+  "title": "Кабина Ил-62: вид к двери",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._035.insp",
+  "north": 14.4,
+  "links": [
+   {
+    "file": "11-kabina-vhod.jpg",
+    "yaw": -123.2,
+    "pitch": -28,
+    "label": "вход"
+   },
+   {
+    "file": "12-kabina-piloty.jpg",
+    "yaw": 174.9,
+    "pitch": -28,
+    "label": "места пилотов"
+   }
+  ]
+ }
+]

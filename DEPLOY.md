@@ -153,11 +153,14 @@ sudo -u museum -g www-data .venv/bin/python manage.py import_drive /srv/import/�
 
 ## 6а. Тур 360° и тексты музея
 
-Архив `museum-content.zip` содержит папку `tour` (13 панорам, `panoramas.json` со стрелками переходов)
-и папку `exhibits` (фото экспонатов). На своём компьютере, в папке с архивом:
+**Тур загружается сам.** Панорамы лежат в репозитории (`content/tour/`), и каждая выкатка проверяет,
+изменились ли они; если да — шаг «тур 360°» в `update.sh` загружает их в базу (`import_panoramas`).
+Ничего копировать на сервер не нужно. Точки экспонатов на панорамах при этом сохраняются.
+
+**Тексты и фото экспонатов** — один раз, из архива `museum-content.zip` (папка `exhibits`).
+На своём компьютере, в папке с архивом:
 
 ```bash
-ssh root@93.189.230.206 "mkdir -p /srv/import"
 scp museum-content.zip root@93.189.230.206:/srv/import/
 ```
 
@@ -165,9 +168,7 @@ scp museum-content.zip root@93.189.230.206:/srv/import/
 
 ```bash
 cd /srv/import && apt install -y unzip && unzip -o museum-content.zip && chown -R museum: /srv/import
-cd /srv/museum
-sudo -u museum .venv/bin/python manage.py import_panoramas /srv/import/tour --hide-demo
-sudo -u museum .venv/bin/python manage.py seed_content --photos /srv/import/exhibits
+sudo -u museum -g www-data /srv/museum/.venv/bin/python /srv/museum/manage.py seed_content --photos /srv/import/exhibits
 ```
 
 `seed_content` заполняет разделы, экспонаты, летопись и точки экспонатов в туре по ответам музея.

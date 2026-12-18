@@ -107,6 +107,21 @@ as_app .venv/bin/python manage.py migrate --noinput
 step "статика"
 as_app .venv/bin/python manage.py collectstatic --noinput -v0
 
+step "тур 360°"
+# Панорамы тура лежат в репозитории (content/tour) и приезжают с выкаткой.
+# Импортируем, только когда снимки или panoramas.json изменились: импорт
+# пересохраняет файлы, гонять его на каждой выкатке незачем.
+if [ -f "$ROOT/content/tour/panoramas.json" ]; then
+    TOUR_HASH="$(cd "$ROOT/content/tour" && sha256sum -- * | sha256sum | cut -c1-16)"
+    if [ "$TOUR_HASH" != "$(cat "$ROOT/.tour-imported" 2>/dev/null || true)" ]; then
+        as_app .venv/bin/python manage.py import_panoramas content/tour --hide-demo
+        as_app sh -c "echo $TOUR_HASH > .tour-imported"
+        fix_permissions
+    else
+        echo "Тур не менялся"
+    fi
+fi
+
 step "проверка боевых настроек"
 # --deploy ловит то, что молчит в разработке: DEBUG на бою, незащищённые куки.
 as_app .venv/bin/python manage.py check --deploy --fail-level ERROR

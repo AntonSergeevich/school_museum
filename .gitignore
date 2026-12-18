@@ -11,3 +11,4 @@ staticfiles/
 .vscode/
 VERSION
 .deploy-failed
+.tour-imported

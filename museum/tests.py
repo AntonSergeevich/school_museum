@@ -428,3 +428,31 @@ class IconTests(TestCase):
                 resp = self.client.get(url)
                 self.assertEqual(resp.status_code, 301)
                 self.assertIn("/static/img/", resp["Location"])
+
+
+class TourContentTests(SimpleTestCase):
+    """content/tour приезжает на сервер с выкаткой — битый манифест сломал бы тур на сайте."""
+
+    def test_manifest_consistent(self):
+        import json
+        from collections import deque
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent / "content" / "tour"
+        items = json.loads((root / "panoramas.json").read_text(encoding="utf-8"))
+        files = {m["file"] for m in items}
+        self.assertEqual(len(files), len(items), "повтор имени файла")
+        self.assertEqual(len({m["title"] for m in items}), len(items), "повтор названия: импорт ищет по нему")
+        self.assertEqual(sum(bool(m.get("start")) for m in items), 1, "ровно одна стартовая точка")
+        graph = {}
+        for m in items:
+            self.assertTrue((root / m["file"]).is_file(), m["file"])
+            graph[m["file"]] = [l["file"] for l in m.get("links", [])]
+            for l in m.get("links", []):
+                self.assertIn(l["file"], files, f'{m["file"]}: стрелка в никуда')
+        start = next(m["file"] for m in items if m.get("start"))
+        seen, q = {start}, deque([start])
+        while q:
+            for nxt in graph[q.popleft()]:
+                if nxt not in seen:
+                    seen.add(nxt); q.append(nxt)
+        self.assertEqual(seen, files, "до каких-то точек не дойти от стартовой")

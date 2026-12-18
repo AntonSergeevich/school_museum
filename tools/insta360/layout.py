@@ -10,6 +10,8 @@ def comp(nodes):
         c2 = np.array(v['c2'])
         E.append((i, j, np.degrees(np.arctan2(R[0, 2], R[0, 0])), np.arctan2(c2[0], c2[2]), v['n']))
     # глобальные повороты: x_j = R x_i  => yaw_j = yaw_i - yawR (проверим знак по невязке)
+    # Знак поворота по одним поворотам не определить: при yaw → −yaw невязка та же.
+    # Решаем схему для обоих знаков и берём тот, где направления между точками сходятся.
     best = None
     for sgn in (1, -1):
         yaw = {nodes[0]: 0.0}
@@ -26,9 +28,16 @@ def comp(nodes):
                 ang = np.radians([a for a, _ in vals]); ws = np.array([w for _, w in vals])
                 yaw[n] = np.degrees(np.arctan2((ws*np.sin(ang)).sum(), (ws*np.cos(ang)).sum()))
         r = np.mean([abs((yaw[i] + sgn*yr - yaw[j] + 180) % 360 - 180) for i, j, yr, _, _ in E])
-        if best is None or r < best[0]: best = (r, sgn, dict(yaw))
-    r, sgn, yaw = best
-    print('невязка поворотов, °:', round(r, 2), 'знак', sgn)
+        pos, errs = positions(nodes, E, yaw)
+        print('знак', sgn, 'невязка поворотов, °:', round(r, 2),
+              'направлений (медиана/макс):', round(float(np.median(errs)), 2), round(float(max(errs)), 2))
+        if best is None or np.median(errs) < best[0]: best = (np.median(errs), sgn, dict(yaw), pos)
+    _, sgn, yaw, pos = best
+    print('выбран знак', sgn)
+    return yaw, pos
+
+
+def positions(nodes, E, yaw):
     # позиции: направление i->j в глобальной системе
     idx = {n: k for k, n in enumerate(nodes)}; N = len(nodes)
     rows, rhs = [], []
@@ -49,14 +58,17 @@ def comp(nodes):
     for i, j, _, d, _ in E:
         v = pos[j] - pos[i]; g = np.degrees(np.arctan2(v[0], v[1])) - yaw[i]
         errs.append(abs((g - np.degrees(d) + 180) % 360 - 180))
-    print('невязка направлений, ° (медиана/макс):', round(np.median(errs), 2), round(max(errs), 2))
-    return yaw, pos
+    return pos, errs
 if __name__ == '__main__':
     man = json.load(open('tour/panoramas.json', encoding='utf-8'))
     out = {}
-    for nodes in (list(range(10)), [10, 11, 12]):
+    # группы точек, снятых в одном помещении (номера — по порядку в panoramas.json, с нуля):
+    # зал музея и кабина Ил-62. Коридор между ними — отдельная точка, двери ставятся в links.py.
+    HALL = list(range(0, 10)) + list(range(13, 25))
+    CAB = [10, 11, 12, 26, 27]
+    for nodes in (HALL, CAB):
         yaw, pos = comp(nodes)
         for n in nodes:
-            out[n] = dict(yaw=yaw[n], x=float(pos[n][0]), z=float(pos[n][1]))
+            out[n] = dict(yaw=float(yaw[n]), x=float(pos[n][0]), z=float(pos[n][1]))
             print(n, man[n]['title'][:30].ljust(30), 'yaw %7.1f  x %6.2f z %6.2f' % (yaw[n], pos[n][0], pos[n][1]))
     json.dump(out, open('layout.json', 'w'))
