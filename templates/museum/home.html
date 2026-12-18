@@ -142,12 +142,19 @@
 {% if timeline %}
 <section class="section route" aria-labelledby="route-title">
   <div class="container">
-    <header class="section__head">
-      <p class="eyebrow">Маршрут полёта</p>
-      <h2 id="route-title">Летопись авиации края</h2>
+    <header class="section__head route__head">
+      <div>
+        <p class="eyebrow">Маршрут полёта</p>
+        <h2 id="route-title">Летопись авиации края</h2>
+      </div>
+      <div class="route__nav" data-route-nav hidden>
+        <span class="route__count mono" aria-live="polite"><b data-route-now>1</b> / {{ timeline|length }}</span>
+        <button type="button" class="route__btn" data-route-prev aria-label="Предыдущее событие">‹</button>
+        <button type="button" class="route__btn" data-route-next aria-label="Следующее событие">›</button>
+      </div>
     </header>
   </div>
-  <div class="route__track" tabindex="0" aria-label="Лента событий, прокручивается горизонтально">
+  <div class="route__track" data-drag-scroll tabindex="0" aria-label="Лента событий: перетаскивайте мышью, листайте пальцем или стрелками клавиатуры">
     <svg class="route__line" preserveAspectRatio="none" viewBox="0 0 1000 40" aria-hidden="true"><path d="M0 20 Q 250 0 500 20 T 1000 20" /></svg>
     {% for ev in timeline %}
     <article class="route__stop reveal">
@@ -157,6 +164,7 @@
     </article>
     {% endfor %}
   </div>
+  <div class="container"><div class="route__rail" aria-hidden="true"><span class="route__plane" data-route-plane>✈</span></div></div>
 </section>
 {% endif %}
 

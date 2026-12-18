@@ -42,5 +42,11 @@
     {% endif %}
   </div>
 </article>
-<dialog class="lightbox" id="lightbox"><img alt=""><button type="button" aria-label="Закрыть">×</button></dialog>
+<dialog class="lightbox" id="lightbox" aria-label="Просмотр фото">
+  <img alt="">
+  <button type="button" class="lightbox__close" data-lb-close aria-label="Закрыть">×</button>
+  <button type="button" class="lightbox__arrow lightbox__arrow--prev" data-lb-prev aria-label="Предыдущее фото">‹</button>
+  <button type="button" class="lightbox__arrow lightbox__arrow--next" data-lb-next aria-label="Следующее фото">›</button>
+  <span class="lightbox__count mono" data-lb-count></span>
+</dialog>
 {% endblock %}

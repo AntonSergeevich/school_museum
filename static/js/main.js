@@ -314,13 +314,127 @@
     }
     if (alt || dash) { on(window, "scroll", onScroll, { passive: true }); onScroll(); }
 
-    /* Лайтбокс */
+    /* Ленты, которые листаются перетаскиванием (летопись, карусели).
+       Мышью — тянуть за карточки, с инерцией и доводкой до ближайшей карточки;
+       пальцем — родная прокрутка браузера со snap; клавиатурой — стрелки. */
+    scope.querySelectorAll("[data-drag-scroll]").forEach(function (track) {
+      var items = Array.from(track.children).filter(function (el) { return el.tagName !== "svg" && !el.classList.contains("route__line"); });
+      var section = track.closest("section") || scope;
+      var navBox = section.querySelector("[data-route-nav]");
+      var nowEl = section.querySelector("[data-route-now]");
+      var plane = section.querySelector("[data-route-plane]");
+      var drag = null, moved = false, glide = 0;
+      var padLeft = function () { return parseFloat(getComputedStyle(track).scrollPaddingInlineStart) || parseFloat(getComputedStyle(track).paddingLeft) || 0; };
+      var current = function () {
+        var x = track.scrollLeft + padLeft(), best = 0, bestD = Infinity;
+        items.forEach(function (it, i) { var d = Math.abs(it.offsetLeft - x); if (d < bestD) { bestD = d; best = i; } });
+        return best;
+      };
+      var goTo = function (i, smooth) {
+        i = Math.max(0, Math.min(items.length - 1, i));
+        track.scrollTo({ left: items[i].offsetLeft - padLeft(), behavior: smooth === false || reduce ? "auto" : "smooth" });
+      };
+      var line = track.querySelector(".route__line");
+      var fitLine = function () { if (line) { line.style.width = "0"; line.style.width = track.scrollWidth + "px"; } };
+      var paint = function () {
+        var i = current(), max = track.scrollWidth - track.clientWidth;
+        items.forEach(function (it, k) { it.classList.toggle("is-active", k === i); });
+        if (nowEl) nowEl.textContent = i + 1;
+        if (plane) plane.style.setProperty("--k", max > 0 ? (track.scrollLeft / max).toFixed(4) : 0);
+        if (navBox) {
+          navBox.querySelector("[data-route-prev]").disabled = track.scrollLeft < 4;
+          navBox.querySelector("[data-route-next]").disabled = track.scrollLeft > max - 4;
+        }
+      };
+      if (navBox && items.length > 1) {
+        navBox.hidden = false;
+        on(navBox.querySelector("[data-route-prev]"), "click", function () { goTo(current() - 1); });
+        on(navBox.querySelector("[data-route-next]"), "click", function () { goTo(current() + 1); });
+      }
+      on(track, "scroll", function () { requestAnimationFrame(paint); }, { passive: true });
+      on(window, "resize", function () { fitLine(); paint(); });
+      on(track, "keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); goTo(current() + (e.key === "ArrowRight" ? 1 : -1)); }
+        if (e.key === "Home" || e.key === "End") { e.preventDefault(); goTo(e.key === "Home" ? 0 : items.length - 1); }
+      });
+      // Мышь: тянем ленту. На тач-экранах браузер прокручивает сам — так плавнее.
+      on(track, "pointerdown", function (e) {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        cancelAnimationFrame(glide);
+        drag = { x: e.clientX, left: track.scrollLeft, t: performance.now(), v: 0, id: e.pointerId };
+        moved = false;
+      });
+      on(track, "pointermove", function (e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        var dx = e.clientX - drag.x;
+        if (!moved && Math.abs(dx) < 6) return;
+        if (!moved) { moved = true; track.setPointerCapture(e.pointerId); track.classList.add("is-dragging"); }
+        var now = performance.now(), prev = track.scrollLeft;
+        track.scrollLeft = drag.left - dx;
+        drag.v = (track.scrollLeft - prev) / Math.max(now - drag.t, 1) * 16;   // px за кадр
+        drag.t = now;
+      });
+      var release = function () {
+        if (!drag) return;
+        var v = drag.v; drag = null;
+        if (!moved) return;
+        // инерция, затем доводка до ближайшей карточки
+        (function step() {
+          if (!alive) return;
+          if (Math.abs(v) > .6 && !reduce) { track.scrollLeft += v; v *= .92; glide = requestAnimationFrame(step); return; }
+          track.classList.remove("is-dragging");
+          goTo(current());
+        })();
+      };
+      on(track, "pointerup", release); on(track, "pointercancel", release);
+      on(track, "lostpointercapture", release);
+      // после перетаскивания отпускание кнопки — не клик по ссылке внутри карточки
+      on(track, "click", function (e) {
+        if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; }
+        var card = e.target.closest(".route__stop");
+        if (card && !e.target.closest("a")) goTo(items.indexOf(card));   // клик по карточке — подвести её к началу
+      }, { capture: true });
+      on(track, "dragstart", function (e) { e.preventDefault(); });
+      sig.addEventListener("abort", function () { cancelAnimationFrame(glide); });
+      fitLine(); paint();
+    });
+
+    /* Лайтбокс-галерея: стрелки, клавиатура, свайп влево-вправо и вниз (закрыть) */
     var lb = scope.querySelector("#lightbox");
     if (lb && lb.showModal) {
-      scope.querySelectorAll("[data-zoom]").forEach(function (b) {
-        on(b, "click", function () { lb.querySelector("img").src = b.dataset.zoom; lb.showModal(); });
+      var shots = Array.from(scope.querySelectorAll("[data-zoom]")), at = 0;
+      var lbImg = lb.querySelector("img"), lbCount = lb.querySelector("[data-lb-count]");
+      var show = function (i, dir) {
+        at = (i + shots.length) % shots.length;
+        var b = shots[at], img = b.querySelector("img");
+        lbImg.src = b.dataset.zoom; lbImg.alt = img ? img.alt : "";
+        if (dir && !reduce) { lbImg.classList.remove("from-left", "from-right"); void lbImg.offsetWidth; lbImg.classList.add(dir > 0 ? "from-right" : "from-left"); }
+        if (lbCount) lbCount.textContent = shots.length > 1 ? (at + 1) + " / " + shots.length : "";
+        lb.classList.toggle("is-single", shots.length < 2);
+      };
+      shots.forEach(function (b, i) { on(b, "click", function () { show(i); lb.showModal(); }); });
+      on(lb, "click", function (e) {
+        if (e.target.closest("[data-lb-prev]")) return show(at - 1, -1);
+        if (e.target.closest("[data-lb-next]")) return show(at + 1, 1);
+        if (e.target === lb || e.target.closest("[data-lb-close]")) lb.close();
       });
-      on(lb, "click", function () { lb.close(); });
+      on(lb, "keydown", function (e) {
+        if (e.key === "ArrowRight") show(at + 1, 1);
+        if (e.key === "ArrowLeft") show(at - 1, -1);
+      });
+      var sw = null;
+      on(lb, "touchstart", function (e) { var t = e.touches[0]; sw = { x: t.clientX, y: t.clientY }; }, { passive: true });
+      on(lb, "touchmove", function (e) {
+        if (!sw) return; var t = e.touches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
+        lbImg.style.transform = Math.abs(dx) > Math.abs(dy) ? "translateX(" + dx + "px)" : (dy > 0 ? "translateY(" + dy + "px) scale(" + Math.max(.8, 1 - dy / 1500) + ")" : "");
+        lbImg.style.opacity = dy > 0 && Math.abs(dy) > Math.abs(dx) ? Math.max(.4, 1 - dy / 400) : 1;
+      }, { passive: true });
+      on(lb, "touchend", function (e) {
+        if (!sw) return; var t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y; sw = null;
+        lbImg.style.transform = ""; lbImg.style.opacity = "";
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) && shots.length > 1) show(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+        else if (dy > 90 && dy > Math.abs(dx)) lb.close();
+      });
     }
 
     /* Живой поиск: результаты обновляются по мере ввода, без перезагрузки */
