@@ -340,6 +340,20 @@ class ImageTests(TestCase):
         self.assertEqual(Image.open(p.thumbnail.path).size, (1024, 512))
         self.assertEqual(p.thumb_url, p.thumbnail.url)
 
+    def test_import_panoramas_from_folder_with_manifest(self):
+        folder = Path(tempfile.mkdtemp(prefix="tour-"))
+        self.addCleanup(shutil.rmtree, folder)
+        for name in ("a.jpg", "b.jpg"):
+            (folder / name).write_bytes(image_bytes((4000, 2000)))
+        (folder / "panoramas.json").write_text(
+            '[{"file": "a.jpg", "title": "Вход", "yaw": 140}, {"file": "b.jpg", "title": "Зал", "start": true}]',
+            encoding="utf-8")
+        call_command("import_panoramas", str(folder), stdout=io.StringIO())
+        call_command("import_panoramas", str(folder), stdout=io.StringIO())  # повтор не плодит дубликаты
+        self.assertEqual(Panorama.objects.count(), 2)
+        self.assertEqual(Panorama.objects.get(is_start=True).title, "Зал")
+        self.assertEqual(Panorama.objects.get(title="Вход").initial_yaw, 140)
+
 
 class NotifyTests(TestCase):
     @override_settings(MAX_BOT_TOKEN="", MUSEUM_NOTIFY_EMAILS=[])

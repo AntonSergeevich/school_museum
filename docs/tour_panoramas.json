@@ -1,0 +1,93 @@
+[
+ {
+  "file": "01-osnovnaya-ekspoziciya.jpg",
+  "title": "Основная экспозиция",
+  "start": true,
+  "yaw": 0,
+  "source": "IMG_..._029.insp"
+ },
+ {
+  "file": "02-vhod.jpg",
+  "title": "Вход в музей",
+  "start": false,
+  "yaw": 140,
+  "source": "IMG_..._031.insp"
+ },
+ {
+  "file": "03-vid-ot-okna.jpg",
+  "title": "Зал: вид от окна",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._030.insp"
+ },
+ {
+  "file": "04-markirev.jpg",
+  "title": "Стенд А. М. Маркирьева",
+  "start": false,
+  "yaw": -126,
+  "source": "IMG_..._019.insp"
+ },
+ {
+  "file": "05-vitriny.jpg",
+  "title": "Витрины с документами и фотографиями",
+  "start": false,
+  "yaw": -93,
+  "source": "IMG_..._021.insp"
+ },
+ {
+  "file": "06-forma.jpg",
+  "title": "Форма гражданской авиации",
+  "start": false,
+  "yaw": -90,
+  "source": "IMG_..._025.insp"
+ },
+ {
+  "file": "07-istoriya.jpg",
+  "title": "История развития авиации в Красноярском крае",
+  "start": false,
+  "yaw": -93,
+  "source": "IMG_..._026.insp"
+ },
+ {
+  "file": "08-pribory.jpg",
+  "title": "Авиационные приборы",
+  "start": false,
+  "yaw": 0,
+  "source": "IMG_..._028.insp"
+ },
+ {
+  "file": "09-diorama.jpg",
+  "title": "Диорама и витрины у окон",
+  "start": false,
+  "yaw": 92,
+  "source": "IMG_..._013.insp"
+ },
+ {
+  "file": "10-dispetcherskiy-pult.jpg",
+  "title": "Диспетчерский пульт",
+  "start": false,
+  "yaw": 56,
+  "source": "IMG_..._017.insp"
+ },
+ {
+  "file": "11-kabina-vhod.jpg",
+  "title": "Кабина Ил-62: вход",
+  "start": false,
+  "yaw": 180,
+  "source": "IMG_..._034.insp"
+ },
+ {
+  "file": "12-kabina-piloty.jpg",
+  "title": "Кабина Ил-62: места пилотов",
+  "start": false,
+  "yaw": -110,
+  "source": "IMG_..._036.insp"
+ },
+ {
+  "file": "13-kabina-pribornaya-doska.jpg",
+  "title": "Кабина Ил-62: приборная доска",
+  "start": false,
+  "yaw": -25,
+  "source": "IMG_..._037.insp"
+ }
+]

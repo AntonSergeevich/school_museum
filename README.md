@@ -49,6 +49,11 @@ python manage.py runserver
 3. Нажмите «Открыть режим разметки» и кликните по месту в панораме: появятся координаты `pitch / yaw`.
 4. Внизу карточки панорамы добавьте точки: переход в другой зал или экспонат.
 
+Снимки Insta360 X4 (`.insp`) склеиваются в готовые панорамы так: `python tools/insta360/run.py папка_insp папка_jpg`
+(нужен `pip install opencv-python-headless`, только на своём компьютере). Готовую папку с JPG и `panoramas.json`
+(названия и порядок точек, пример — `docs/tour_panoramas.json`) загружает одна команда:
+`python manage.py import_panoramas папка_jpg --hide-demo`.
+
 ## Материалы с Google Диска
 
 `python manage.py import_drive путь/к/папке --dry-run` — посмотреть, затем без `--dry-run` — импортировать.
