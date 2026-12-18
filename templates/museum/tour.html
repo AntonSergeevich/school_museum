@@ -1,5 +1,6 @@
 {% extends "base.html" %}{% load static %}
 {% block title %}Виртуальный тур 360°{% endblock %}
+{% block og_title %}Виртуальный тур 360° — {{ MUSEUM.name }}{% endblock %}
 {% block body_class %}page-tour{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'vendor/pannellum/pannellum.css' %}">{% endblock %}
 {% block content %}

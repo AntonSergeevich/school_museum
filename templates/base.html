@@ -6,6 +6,15 @@
   <title>{% block title %}{{ MUSEUM.name }}{% endblock %} — {{ MUSEUM.school_short }}</title>
   <meta name="description" content="{% block description %}Виртуальный музей «Авиация Красноярского края» {{ MUSEUM.name_dedication }} при {{ MUSEUM.school_short }}: экспонаты, виртуальный тур 360°, запись на экскурсию.{% endblock %}">
   <meta name="theme-color" content="#070d22">
+  {# Превью ссылки в мессенджерах и соцсетях (Open Graph). Адреса картинок должны быть абсолютными. #}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="{{ MUSEUM.name }}">
+  <meta property="og:title" content="{% block og_title %}{{ MUSEUM.name }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Виртуальный тур 360°, кабина Ил-62 и люди трассы АлСиб. Музей авиации {{ MUSEUM.school_short }}, Красноярск.{% endblock %}">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% block og_image %}{% static 'img/og-cover.jpg' %}{% endblock %}">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
   <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="32x32">
   <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">

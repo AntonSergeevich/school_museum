@@ -1,6 +1,9 @@
 {% extends "base.html" %}
 {% block title %}{{ person.full_name }}{% endblock %}
 {% block description %}{{ person.full_name }}{% if person.rank %}, {{ person.rank }}{% endif %} — участник Красноярской воздушной трассы.{% endblock %}
+{% block og_title %}{{ person.full_name }}{% endblock %}
+{% block og_description %}{% if person.rank %}{{ person.rank }}. {% endif %}Участник Красноярской воздушной трассы АлСиб.{% endblock %}
+{% block og_image %}{% if person.portrait %}{{ person.portrait.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block content %}
 <article class="section exhibit">
   <div class="container">

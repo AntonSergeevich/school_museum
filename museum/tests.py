@@ -30,6 +30,22 @@ class SiteTests(TestCase):
         self.assertContains(resp, 'href="/cockpit/"')            # пункт меню
         self.assertContains(self.client.get("/"), 'href="/cockpit/"')
 
+    def test_link_preview_tags(self):
+        """Мессенджеры показывают картинку, только если og:image — абсолютный адрес."""
+        resp = self.client.get("/")
+        self.assertContains(resp, '<meta property="og:image" content="http://testserver/static/img/og-cover.jpg">')
+        self.assertContains(resp, 'property="og:title"')
+        ex = Exhibit.published.exclude(image="").first()
+        if ex:
+            self.assertContains(self.client.get(ex.get_absolute_url()),
+                                f'<meta property="og:image" content="http://testserver{ex.image.url}">')
+        from .models import Person
+        person = Person.objects.create(full_name="Иванов Иван Иванович", is_published=True,
+                                       publication_checked=True)
+        resp = self.client.get(person.get_absolute_url())      # без портрета — общая обложка
+        self.assertContains(resp, '<meta property="og:title" content="Иванов Иван Иванович">')
+        self.assertContains(resp, 'content="http://testserver/static/img/og-cover.jpg"')
+
     def test_people_count_plural(self):
         from museum.templatetags.museum_tags import ru_plural
         forms = "имя,имени,имён"
