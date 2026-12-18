@@ -157,6 +157,7 @@ sudo -u museum -g www-data .venv/bin/python manage.py import_drive /srv/import/�
 и папку `exhibits` (фото экспонатов). На своём компьютере, в папке с архивом:
 
 ```bash
+ssh root@93.189.230.206 "mkdir -p /srv/import"
 scp museum-content.zip root@93.189.230.206:/srv/import/
 ```
 
