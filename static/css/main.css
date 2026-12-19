@@ -334,7 +334,7 @@ p { margin: 0 0 1em; }
   .tickets--carousel .ticket { flex: 0 0 82%; scroll-snap-align: start; }
   /* в ленте карточки не «выезжают» по одной при свайпе — они уже на месте */
   .tickets--carousel .reveal { opacity: 1; transform: none; transition: none; }
-  .tickets--carousel { touch-action: pan-y; overscroll-behavior-x: contain; }
+  .tickets--carousel { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
 }
 /* пока тянем ленту — без snap, иначе она дёргается */
 .tickets--carousel.is-dragging { scroll-snap-type: none; user-select: none; }
@@ -361,7 +361,7 @@ p { margin: 0 0 1em; }
   padding: 40px var(--edge) 34px; scroll-padding-inline: var(--edge); /* без него snap прижимал первую карточку к краю экрана */
   /* справа — запас, чтобы и последнее событие можно было подвести к началу ленты */
   padding-inline-end: max(var(--edge), calc(100% - var(--edge) - min(320px, 80vw)));
-  scrollbar-width: none; cursor: grab; overscroll-behavior-x: contain; touch-action: pan-y;
+  scrollbar-width: none; cursor: grab; overscroll-behavior-x: contain;
 }
 .route__track::-webkit-scrollbar { display: none; }
 /* пока тянем мышью — без snap и выделения текста, иначе лента дёргается */
@@ -748,9 +748,11 @@ kbd { display: inline-block; min-width: 1.6em; padding: 1px 6px; border-radius: 
 .fleet.has-held { opacity: .95; }
 .fleet__plane.is-held { color: #fff; filter: drop-shadow(0 0 16px rgba(255, 176, 0, .9)) !important; }
 
-/* На сенсорных экранах ленты ведёт скрипт: снап браузера здесь только мешает —
-   Safari и Telegram при каждом сдвиге возвращали ленту к карточке, и она дёргалась.
-   Доводку до карточки делает скрипт после того, как палец отпущен. */
+/* Телефоны: размытие под закреплённой шапкой пересчитывается на каждом кадре прокрутки —
+   встроенные браузеры (Telegram) от этого прокручивают страницу рывками. Шапка плотная,
+   без размытия; translateZ оставляет её опорой для выпадающего меню (.nav: top: 100%). */
 @media (pointer: coarse) {
-  .tickets--carousel, .route__track { scroll-snap-type: none; }
+  .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5, 10, 28, .96); transform: translateZ(0); }
+  .site-header.is-hidden { transform: translateZ(0); }
+  .fleet__plane { filter: none; }
 }
