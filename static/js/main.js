@@ -44,8 +44,8 @@
   if (header) {
     // Встроенные браузеры (Telegram, VK) при прокрутке меняют высоту окна и «пружинят»
     // на краях страницы — мелкие рывки туда-сюда не должны дёргать шапку.
-    // Поэтому копим путь в одну сторону и решаем только после 50 px.
-    var lastHeaderY = window.scrollY, run = 0, lastH = window.innerHeight, headerTick = 0;
+    // Поэтому копим путь в одну сторону: прячем после 80 px вниз, показываем после 40 px вверх.
+    var lastHeaderY = window.scrollY, run = 0, lastH = window.innerHeight, headerTick = 0, headerAt = 0;
     var headerScroll = function () {
       headerTick = 0;
       var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
@@ -56,17 +56,15 @@
       lastHeaderY = y;
       if (!d) return;
       run = (run > 0) === (d > 0) ? run + d : d;          // смена направления — копим заново
-      if (menuOpen || y < 120) header.classList.remove("is-hidden");
-      else if (run > 50) header.classList.add("is-hidden");
-      else if (run < -50) header.classList.remove("is-hidden");
+      var hidden = header.classList.contains("is-hidden"), now = performance.now();
+      if (menuOpen || y < 120) { if (hidden) { header.classList.remove("is-hidden"); headerAt = now; } return; }
+      if (now - headerAt < 500) return;                   // только что переключили — не дёргаем
+      if (!hidden && run > 80) { header.classList.add("is-hidden"); headerAt = now; run = 0; }
+      else if (hidden && run < -40) { header.classList.remove("is-hidden"); headerAt = now; run = 0; }
     };
-    // На телефонах шапка стоит на месте: у встроенных браузеров (Telegram и др.) своя панель
-    // сверху, и уезжающая шапка вместе с ней выглядела как мерцание.
-    if (!window.matchMedia("(pointer: coarse)").matches) {
-      window.addEventListener("scroll", function () {
-        if (!headerTick) headerTick = requestAnimationFrame(headerScroll);
-      }, { passive: true });
-    }
+    window.addEventListener("scroll", function () {
+      if (!headerTick) headerTick = requestAnimationFrame(headerScroll);
+    }, { passive: true });
     header.addEventListener("focusin", function () { header.classList.remove("is-hidden"); });
   }
 

@@ -753,6 +753,6 @@ kbd { display: inline-block; min-width: 1.6em; padding: 1px 6px; border-radius: 
    без размытия; translateZ оставляет её опорой для выпадающего меню (.nav: top: 100%). */
 @media (pointer: coarse) {
   .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5, 10, 28, .96); transform: translateZ(0); }
-  .site-header.is-hidden { transform: translateZ(0); }
+  .site-header.is-hidden { transform: translate3d(0, -100%, 0); }
   .fleet__plane { filter: none; }
 }
