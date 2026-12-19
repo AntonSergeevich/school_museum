@@ -143,9 +143,10 @@
           var n = 4 + Math.floor(Math.random() * 6) + Math.floor(i / 2);
           (function step() {
             if (!alive) return;
+            c.classList.remove("flip"); void c.offsetWidth; c.classList.add("flip");   // пластинка переворачивается
             if (n-- <= 0) { c.textContent = target; return; }
             c.textContent = ABC[Math.floor(Math.random() * ABC.length)];
-            setTimeout(step, 45);
+            setTimeout(step, 80 + Math.random() * 30);
           })();
         });
       };
@@ -154,7 +155,7 @@
     if (flaps.length && !reduce) {
       var plays = Array.from(flaps).map(flapify);
       var fio = new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting) { plays.forEach(function (p, i) { setTimeout(p, i * 60); }); fio.disconnect(); }
+        if (es[0].isIntersecting) { plays.forEach(function (p, i) { setTimeout(p, i * 120); }); fio.disconnect(); }
       }, { threshold: .3 });
       fio.observe(scope.querySelector(".board"));
       observers.push(fio);
@@ -387,7 +388,10 @@
         var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
         if (!moved && Math.abs(dx) < (drag.touch ? 8 : 6)) return;
         if (!moved && drag.touch && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }   // это прокрутка страницы
-        if (!moved) { moved = true; track.setPointerCapture(e.pointerId); track.classList.add("is-dragging"); }
+        if (!moved) {
+          moved = true; track.setPointerCapture(e.pointerId); track.classList.add("is-dragging");
+          if (drag.touch) { drag.x = e.clientX; dx = 0; }   // лента едет от точки, где палец «взял» её, без скачка
+        }
         var now = performance.now(), prev = track.scrollLeft;
         track.scrollLeft = drag.left - dx;
         drag.v = (track.scrollLeft - prev) / Math.max(now - drag.t, 1) * 16;   // px за кадр
@@ -398,9 +402,14 @@
         var v = drag.v, d = drag; drag = null;
         if (!moved) return;
         if (d.touch) {
-          // палец: как родной snap — короткий взмах листает на одну карточку
-          var i = current();
-          if (i === d.from && Math.abs(v) > 3) i = d.from + (v > 0 ? 1 : -1);
+          // палец: лента уже стоит там, куда её довели; по скорости взмаха
+          // прикидываем, где бы она остановилась, и мягко доводим до ближайшей карточки
+          var proj = track.scrollLeft + v * 10 + padLeft(), i = 0, best = Infinity;
+          items.forEach(function (it, k) { var dd = Math.abs(it.offsetLeft - proj); if (dd < best) { best = dd; i = k; } });
+          // протянули больше пятой части карточки — листаем в ту сторону, не возвращаем назад
+          var shift = track.scrollLeft - d.left, step = items[1] ? items[1].offsetLeft - items[0].offsetLeft : track.clientWidth;
+          if (i === d.from && Math.abs(shift) > step * .2) i = d.from + (shift > 0 ? 1 : -1);
+          i = Math.max(d.from - 1, Math.min(d.from + 1, i));
           track.classList.remove("is-dragging");
           goTo(i);
           setTimeout(function () { moved = false; }, 350);   // отпускание пальца — не клик по карточке
@@ -415,7 +424,8 @@
         })();
       };
       on(track, "pointerup", release); on(track, "pointercancel", release);
-      on(track, "lostpointercapture", release);
+      // у пальца захват сначала держит карточка; её «потеря захвата» всплывает сюда — это не конец жеста
+      on(track, "lostpointercapture", function (e) { if (e.target === track) release(); });
       // после перетаскивания отпускание кнопки — не клик по ссылке внутри карточки
       on(track, "click", function (e) {
         if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; }

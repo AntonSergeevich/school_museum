@@ -255,6 +255,8 @@ p { margin: 0 0 1em; }
 .flap .ch::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, .7); }
 .flap .w { display: inline-flex; gap: inherit; white-space: nowrap; }
 .flap .ch.sp { background: transparent; box-shadow: none; }
+.flap .ch.flip { animation: flip .11s ease-out; }
+@keyframes flip { 0% { transform: perspective(200px) rotateX(-80deg); filter: brightness(1.6); } 100% { transform: none; } }
 .flap .ch.sp::after { display: none; }
 .status { display: inline-flex; align-items: center; gap: 8px; color: var(--green); }
 .status i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: blink 1.2s steps(2) infinite; }
@@ -745,3 +747,10 @@ kbd { display: inline-block; min-width: 1.6em; padding: 1px 6px; border-radius: 
 /* Самолёт, остановленный касанием на телефоне */
 .fleet.has-held { opacity: .95; }
 .fleet__plane.is-held { color: #fff; filter: drop-shadow(0 0 16px rgba(255, 176, 0, .9)) !important; }
+
+/* На сенсорных экранах ленты ведёт скрипт: снап браузера здесь только мешает —
+   Safari и Telegram при каждом сдвиге возвращали ленту к карточке, и она дёргалась.
+   Доводку до карточки делает скрипт после того, как палец отпущен. */
+@media (pointer: coarse) {
+  .tickets--carousel, .route__track { scroll-snap-type: none; }
+}
