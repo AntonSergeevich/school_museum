@@ -330,7 +330,16 @@ p { margin: 0 0 1em; }
   }
   .tickets--carousel::-webkit-scrollbar { display: none; }
   .tickets--carousel .ticket { flex: 0 0 82%; scroll-snap-align: start; }
+  /* в ленте карточки не «выезжают» по одной при свайпе — они уже на месте */
+  .tickets--carousel .reveal { opacity: 1; transform: none; transition: none; }
+  .tickets--carousel { touch-action: pan-y; overscroll-behavior-x: contain; }
 }
+/* пока тянем ленту — без snap, иначе она дёргается */
+.tickets--carousel.is-dragging { scroll-snap-type: none; user-select: none; }
+.tickets--carousel.is-dragging .ticket { pointer-events: none; }
+/* на iPhone касание включает :hover ссылки — заголовок талона не должен белеть */
+.ticket, .ticket:hover, .ticket:active { color: var(--paper-ink); }
+.ticket { -webkit-tap-highlight-color: transparent; }
 .barcode { height: 32px; background: repeating-linear-gradient(90deg, var(--paper-ink) 0 2px, transparent 2px 4px, var(--paper-ink) 4px 5px, transparent 5px 8px, var(--paper-ink) 8px 11px, transparent 11px 12px); opacity: .8; }
 
 /* ---------- Маршрут (лента времени) ---------- */
@@ -350,7 +359,7 @@ p { margin: 0 0 1em; }
   padding: 40px var(--edge) 34px; scroll-padding-inline: var(--edge); /* без него snap прижимал первую карточку к краю экрана */
   /* справа — запас, чтобы и последнее событие можно было подвести к началу ленты */
   padding-inline-end: max(var(--edge), calc(100% - var(--edge) - min(320px, 80vw)));
-  scrollbar-width: none; cursor: grab; overscroll-behavior-x: contain;
+  scrollbar-width: none; cursor: grab; overscroll-behavior-x: contain; touch-action: pan-y;
 }
 .route__track::-webkit-scrollbar { display: none; }
 /* пока тянем мышью — без snap и выделения текста, иначе лента дёргается */

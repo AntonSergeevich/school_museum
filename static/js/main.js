@@ -42,12 +42,26 @@
 
   /* Шапка уезжает при прокрутке вниз и возвращается при прокрутке вверх */
   if (header) {
-    var lastHeaderY = window.scrollY;
-    window.addEventListener("scroll", function () {
-      var y = window.scrollY, menuOpen = nav && nav.classList.contains("is-open");
-      if (Math.abs(y - lastHeaderY) < 6) return;
-      header.classList.toggle("is-hidden", !menuOpen && y > lastHeaderY && y > 240);
+    // Встроенные браузеры (Telegram, VK) при прокрутке меняют высоту окна и «пружинят»
+    // на краях страницы — мелкие рывки туда-сюда не должны дёргать шапку.
+    // Поэтому копим путь в одну сторону и решаем только после 50 px.
+    var lastHeaderY = window.scrollY, run = 0, lastH = window.innerHeight, headerTick = 0;
+    var headerScroll = function () {
+      headerTick = 0;
+      var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+      var menuOpen = nav && nav.classList.contains("is-open");
+      if (window.innerHeight !== lastH) { lastH = window.innerHeight; lastHeaderY = y; run = 0; return; }
+      if (y < 0 || y > max) return;                       // «резинка» у края страницы
+      var d = y - lastHeaderY;
       lastHeaderY = y;
+      if (!d) return;
+      run = (run > 0) === (d > 0) ? run + d : d;          // смена направления — копим заново
+      if (menuOpen || y < 120) header.classList.remove("is-hidden");
+      else if (run > 50) header.classList.add("is-hidden");
+      else if (run < -50) header.classList.remove("is-hidden");
+    };
+    window.addEventListener("scroll", function () {
+      if (!headerTick) headerTick = requestAnimationFrame(headerScroll);
     }, { passive: true });
     header.addEventListener("focusin", function () { header.classList.remove("is-hidden"); });
   }
@@ -357,17 +371,22 @@
         if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); goTo(current() + (e.key === "ArrowRight" ? 1 : -1)); }
         if (e.key === "Home" || e.key === "End") { e.preventDefault(); goTo(e.key === "Home" ? 0 : items.length - 1); }
       });
-      // Мышь: тянем ленту. На тач-экранах браузер прокручивает сам — так плавнее.
+      // Мышь и палец: тянем ленту сами. В CSS у ленты touch-action: pan-y — вертикальную
+      // прокрутку страницы браузер всегда делает сам, и лента не «запирает» жест,
+      // если палец пошёл чуть наискосок (так было в Safari и в браузере Telegram).
       on(track, "pointerdown", function (e) {
-        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        if (e.button !== 0) return;
+        if (track.scrollWidth <= track.clientWidth + 2) return;   // ленты нет — обычная сетка
         cancelAnimationFrame(glide);
-        drag = { x: e.clientX, left: track.scrollLeft, t: performance.now(), v: 0, id: e.pointerId };
+        drag = { x: e.clientX, y: e.clientY, left: track.scrollLeft, t: performance.now(), v: 0, id: e.pointerId,
+                 touch: e.pointerType !== "mouse", from: current() };
         moved = false;
       });
       on(track, "pointermove", function (e) {
         if (!drag || e.pointerId !== drag.id) return;
-        var dx = e.clientX - drag.x;
-        if (!moved && Math.abs(dx) < 6) return;
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!moved && Math.abs(dx) < (drag.touch ? 8 : 6)) return;
+        if (!moved && drag.touch && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }   // это прокрутка страницы
         if (!moved) { moved = true; track.setPointerCapture(e.pointerId); track.classList.add("is-dragging"); }
         var now = performance.now(), prev = track.scrollLeft;
         track.scrollLeft = drag.left - dx;
@@ -376,8 +395,17 @@
       });
       var release = function () {
         if (!drag) return;
-        var v = drag.v; drag = null;
+        var v = drag.v, d = drag; drag = null;
         if (!moved) return;
+        if (d.touch) {
+          // палец: как родной snap — короткий взмах листает на одну карточку
+          var i = current();
+          if (i === d.from && Math.abs(v) > 3) i = d.from + (v > 0 ? 1 : -1);
+          track.classList.remove("is-dragging");
+          goTo(i);
+          setTimeout(function () { moved = false; }, 350);   // отпускание пальца — не клик по карточке
+          return;
+        }
         // инерция, затем доводка до ближайшей карточки
         (function step() {
           if (!alive) return;

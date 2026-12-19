@@ -117,7 +117,7 @@
       <p class="eyebrow">Посадочные талоны</p>
       <h2 id="featured-title">Избранные экспонаты</h2>
     </header>
-    <div class="tickets tickets--carousel">
+    <div class="tickets tickets--carousel" data-drag-scroll aria-label="Избранные экспонаты: листайте вбок">
       {% for ex in featured %}{% include "museum/_ticket.html" with ex=ex %}{% endfor %}
     </div>
     <p class="center"><a class="btn btn--ghost" href="{% url 'museum:exhibits' %}">Весь фонд — {{ exhibits_total }}</a></p>
