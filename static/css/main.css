@@ -516,6 +516,26 @@ input:focus, textarea:focus { border-color: var(--amber); outline: none; box-sha
 }
 .pnlm-hotspot-base.pnlm-scene { background: var(--cyan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4l8 8h-5v8H9v-8H4z' fill='%23000'/%3E%3C/svg%3E") center/18px no-repeat; }
 .pnlm-hotspot-base.hs-exhibit::after { content: "i"; display: grid; place-items: center; height: 100%; font: 700 16px Georgia, serif; color: #1a1200; }
+/* Дорога к кабине Ил-62: жёлтая стрелка-самолёт с подписью, видна всегда */
+.pnlm-hotspot-base.hs-cockpit {
+  width: 44px; height: 44px; border-radius: 50%; cursor: pointer; border: 3px solid #fff;
+  background: var(--amber) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M6 27l14-3 6-14h4l-2 13 14-3 2 2-16 6-4 12h-3l1-10-15 3z' fill='%231a1200'/%3E%3C/svg%3E") center/26px no-repeat;
+  box-shadow: 0 0 0 0 rgba(255, 176, 0, .8); animation: ping 1.4s infinite;
+}
+.hs-cockpit .hs-label {
+  position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 0; white-space: nowrap;
+  padding: 6px 12px; border-radius: 10px; background: var(--amber); color: #1a1200; font: 700 14px/1.2 var(--font);
+  box-shadow: 0 6px 20px -6px rgba(0, 0, 0, .6); pointer-events: none;
+}
+.hs-cockpit .hs-label::after { content: ""; position: absolute; left: 50%; top: 100%; translate: -50% 0; border: 6px solid transparent; border-top-color: var(--amber); }
+.tour__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.tour__jump { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.tour__jump .tour__jump-btn { background: rgba(5, 10, 28, .8); color: #fff; border: 1px solid var(--line); white-space: nowrap; }
+.tour__jump .tour__jump-btn.is-cab { background: var(--amber); color: #1a1200; border-color: var(--amber); animation: glow 2.4s infinite; }
+.tour__jump .btn--ghost { background: rgba(5, 10, 28, .8); color: #fff; white-space: nowrap; }
+.tour__scenes button.is-cab { border-color: rgba(255, 176, 0, .55); }
+.tour__scenes button.is-cab.is-active { border-color: var(--amber); }
+@media (max-width: 640px) { .tour__top { flex-wrap: nowrap; } .tour__title { min-width: 0; } .tour__jump .btn { padding-inline: 12px; } }
 .pnlm-container { background: var(--sky-0) !important; }
 .pnlm-panorama-info { display: none !important; }
 .pnlm-controls-container { top: auto !important; left: auto !important; right: 18px; bottom: 110px; }

@@ -8,7 +8,13 @@
   {% if first_scene %}
   <div class="tour__viewer" id="pano" aria-label="Панорама 360°. Перетаскивайте мышью или пальцем, чтобы осмотреться"></div>
   <div class="tour__overlay">
-    <div class="tour__title"><p class="eyebrow">Виртуальный тур</p><h1 data-scene-title>{{ panoramas.0.title }}</h1></div>
+    <div class="tour__top">
+      <div class="tour__title"><p class="eyebrow">Виртуальный тур</p><h1 data-scene-title>{{ panoramas.0.title }}</h1></div>
+      <div class="tour__jump">
+        <button type="button" class="btn btn--sm tour__jump-btn" data-jump hidden></button>
+        <a class="btn btn--sm btn--ghost" href="{% url 'museum:cockpit' %}" data-cockpit-3d hidden>Сесть в 3D-кабину</a>
+      </div>
+    </div>
     {% if panoramas|length > 1 %}
     <nav class="tour__scenes" aria-label="Точки обзора">
       {% for p in panoramas %}<button type="button" data-scene="{{ p.slug }}"><img src="{{ p.thumb_url }}" alt="" loading="lazy"><span>{{ p.title }}</span></button>{% endfor %}
